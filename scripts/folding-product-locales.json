@@ -1,0 +1,92 @@
+{
+  "de": {
+    "language": "Deutsch",
+    "product": "Faltzelt",
+    "frames": ["Vierkantstahl 30 mm", "Sechskantaluminium 40 mm", "Sechskantaluminium 50 mm"],
+    "description": "Vergleichen Sie Größen, Richtwerte für das Nettogewicht und Kartonmaße je Ausführung.",
+    "quote": "Angebot anfragen", "catalog": "Produktkatalog", "series": "Serienbilder und Ausstattung",
+    "specs": "Geprüfte Spezifikationen", "packing": "Alle Spezifikationen und Verpackungsdaten",
+    "order": "Angaben für Ihre Anfrage", "note": "Nennen Sie Modell, Ausführung, Menge und Lieferort sowie gewünschte Bedruckung und Zubehör. Lassen Sie das Gewicht und die Verpackung von Gestell und Dachplane getrennt bestätigen.",
+    "languages": "Sprachen"
+  },
+  "es": {
+    "language": "Español",
+    "product": "Carpa plegable",
+    "frames": ["tubo cuadrado de acero de 30 mm", "aluminio hexagonal de 40 mm", "aluminio hexagonal de 50 mm"],
+    "description": "Compare las medidas, los pesos netos de referencia y las dimensiones de las cajas por configuración.",
+    "quote": "Solicitar presupuesto", "catalog": "Catálogo de productos", "series": "Fotos y opciones de la serie",
+    "specs": "Especificaciones verificadas", "packing": "Consultar todas las especificaciones y el embalaje",
+    "order": "Datos para solicitar un presupuesto", "note": "Indique el modelo, la configuración, la cantidad, el destino y las opciones de impresión y accesorios. Confirme por separado el peso y el embalaje de la estructura y de la cubierta.",
+    "languages": "Idiomas"
+  },
+  "fr": {
+    "language": "Français",
+    "product": "Tente pliante",
+    "frames": ["tube carré en acier de 30 mm", "aluminium hexagonal de 40 mm", "aluminium hexagonal de 50 mm"],
+    "description": "Comparez les dimensions, les poids nets indicatifs et les dimensions des cartons selon la configuration.",
+    "quote": "Demander un devis", "catalog": "Catalogue de produits", "series": "Photos et options de la gamme",
+    "specs": "Caractéristiques vérifiées", "packing": "Voir toutes les caractéristiques et les données d’emballage",
+    "order": "Informations à fournir pour un devis", "note": "Indiquez le modèle, la configuration, la quantité, la destination et vos besoins en impression et accessoires. Faites confirmer séparément le poids et l’emballage de l’armature et du toit.",
+    "languages": "Langues"
+  },
+  "it": {
+    "language": "Italiano",
+    "product": "Gazebo pieghevole",
+    "frames": ["tubo quadrato in acciaio da 30 mm", "alluminio esagonale da 40 mm", "alluminio esagonale da 50 mm"],
+    "description": "Confronta dimensioni, pesi netti di riferimento e misure degli imballi per ogni configurazione.",
+    "quote": "Richiedi un preventivo", "catalog": "Catalogo prodotti", "series": "Foto e opzioni della serie",
+    "specs": "Specifiche verificate", "packing": "Consulta tutte le specifiche e i dati di imballaggio",
+    "order": "Dati per il preventivo", "note": "Indica modello, configurazione, quantità, destinazione, stampa e accessori desiderati. Conferma separatamente il peso e l’imballaggio del telaio e della copertura.",
+    "languages": "Lingue"
+  },
+  "pt": {
+    "language": "Português",
+    "product": "Tenda dobrável",
+    "frames": ["tubo quadrado de aço de 30 mm", "alumínio hexagonal de 40 mm", "alumínio hexagonal de 50 mm"],
+    "description": "Compare dimensões, pesos líquidos de referência e medidas das caixas por configuração.",
+    "quote": "Solicitar cotação", "catalog": "Catálogo de produtos", "series": "Fotos e opções da linha",
+    "specs": "Especificações verificadas", "packing": "Consultar todas as especificações e os dados de embalagem",
+    "order": "Informações para solicitar uma cotação", "note": "Informe o modelo, a configuração, a quantidade, o destino e as opções de impressão e acessórios. Confirme separadamente o peso e a embalagem da estrutura e da cobertura.",
+    "languages": "Idiomas"
+  },
+  "nl": {
+    "language": "Nederlands",
+    "product": "Vouwtent",
+    "frames": ["vierkante stalen buis van 30 mm", "zeshoekig aluminium van 40 mm", "zeshoekig aluminium van 50 mm"],
+    "description": "Vergelijk de afmetingen, indicatieve nettogewichten en doosmaten per uitvoering.",
+    "quote": "Offerte aanvragen", "catalog": "Productcatalogus", "series": "Foto’s en uitvoeringen van de serie",
+    "specs": "Gecontroleerde specificaties", "packing": "Bekijk alle specificaties en verpakkingsgegevens",
+    "order": "Gegevens voor uw offerteaanvraag", "note": "Vermeld model, uitvoering, aantal, bestemming, bedrukking en accessoires. Laat het gewicht en de verpakking van het frame en het dakdoek afzonderlijk bevestigen.",
+    "languages": "Talen"
+  },
+  "sv": {
+    "language": "Svenska",
+    "product": "Vikbart tält",
+    "frames": ["fyrkantsrör av stål, 30 mm", "sexkantig aluminiumprofil, 40 mm", "sexkantig aluminiumprofil, 50 mm"],
+    "description": "Jämför mått, vägledande nettovikter och kartongmått för varje utförande.",
+    "quote": "Begär offert", "catalog": "Produktkatalog", "series": "Bilder och alternativ i serien",
+    "specs": "Kontrollerade specifikationer", "packing": "Se alla specifikationer och förpackningsuppgifter",
+    "order": "Uppgifter för offertförfrågan", "note": "Ange modell, utförande, antal, destination, tryck och tillbehör. Bekräfta vikt och emballage separat för stommen och takduken.",
+    "languages": "Språk"
+  },
+  "da": {
+    "language": "Dansk",
+    "product": "Foldetelt",
+    "frames": ["firkantet stålrør på 30 mm", "sekskantet aluminiumsprofil på 40 mm", "sekskantet aluminiumsprofil på 50 mm"],
+    "description": "Sammenlign mål, vejledende nettovægte og kartonmål for hver udførelse.",
+    "quote": "Anmod om et tilbud", "catalog": "Produktkatalog", "series": "Billeder og valgmuligheder i serien",
+    "specs": "Kontrollerede specifikationer", "packing": "Se alle specifikationer og emballageoplysninger",
+    "order": "Oplysninger til din tilbudsanmodning", "note": "Angiv model, udførelse, antal, destination, tryk og tilbehør. Få vægt og emballage bekræftet særskilt for stel og tagdug.",
+    "languages": "Sprog"
+  },
+  "ru": {
+    "language": "Русский",
+    "product": "Складной шатёр",
+    "frames": ["квадратная стальная труба 30 мм", "шестигранный алюминиевый профиль 40 мм", "шестигранный алюминиевый профиль 50 мм"],
+    "description": "Сравните размеры, ориентировочный вес нетто и габариты упаковки для каждой комплектации.",
+    "quote": "Запросить коммерческое предложение", "catalog": "Каталог продукции", "series": "Фото и варианты комплектации",
+    "specs": "Проверенные характеристики", "packing": "Все характеристики и данные об упаковке",
+    "order": "Что указать в запросе", "note": "Укажите модель, комплектацию, количество, место доставки, требования к печати и аксессуарам. Уточняйте вес и упаковку каркаса и тента отдельно.",
+    "languages": "Языки"
+  }
+}

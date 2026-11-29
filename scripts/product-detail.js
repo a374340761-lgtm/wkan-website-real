@@ -4,7 +4,7 @@
 const WK_PREFERRED_ORIGIN = 'https://www.waikwantent.com';
 
 document.addEventListener('DOMContentLoaded', () => {
-    // Main folding stock lines (30/40/50): use tent-type series pages, not this PDP.
+    // Keep folding SKU bookmarks working before the HTTP redirect manifest reaches production.
     try {
         const url = new URL(window.location.href);
         const p = url.searchParams;
@@ -13,8 +13,13 @@ document.addEventListener('DOMContentLoaded', () => {
         const chosen = sku || legacy;
         const FOLDING_STOCK_PDP_TO_TYPE = { '2001': 'folding30', '2002': 'folding40', '2003': 'folding50' };
         if (chosen && FOLDING_STOCK_PDP_TO_TYPE[chosen]) {
-            const target = new URL('tent-type.html', url);
-            target.searchParams.set('type', FOLDING_STOCK_PDP_TO_TYPE[chosen]);
+            const target = new URL(window.WK_getProductDetailUrl?.(chosen) ??
+                `tent-type.html?type=${FOLDING_STOCK_PDP_TO_TYPE[chosen]}`, url);
+            if (target.pathname.includes('/products/')) {
+                for (const [key, value] of p) {
+                    if (!['sku', 'id', 'open', 'pid', 'product', 'model'].includes(key)) target.searchParams.append(key, value);
+                }
+            }
             target.hash = url.hash;
             window.location.replace(target.toString());
             return;

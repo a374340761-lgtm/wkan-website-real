@@ -33,7 +33,9 @@ def main():
             if not slug:
                 return match[0]
             target = f'products/{slug}.html'
-            if locale and (ROOT / locale / target).is_file():
+            if locale and locale != 'products':
+                if not (ROOT / locale / target).is_file():
+                    return match[0]
                 target = f'{locale}/{target}'
             total += 1
             return f'{match[1]}/{target}'

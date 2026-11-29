@@ -247,7 +247,7 @@
         const s = (sku == null ? '' : String(sku)).trim();
         if (!s) return '';
         const FOLDING_STOCK_PDP_TO_TYPE = { '2001': 'folding30', '2002': 'folding40', '2003': 'folding50' };
-        if (FOLDING_STOCK_PDP_TO_TYPE[s]) {
+        if (FOLDING_STOCK_PDP_TO_TYPE[s] && !window.WK_STATIC_PRODUCT_SLUGS?.[s]) {
             return apLocalizedPageHref(`/tent-type.html?type=${encodeURIComponent(FOLDING_STOCK_PDP_TO_TYPE[s])}`);
         }
         if (typeof window.WK_getProductDetailUrl === 'function') {
@@ -992,10 +992,11 @@
             const typeUrlRaw = (typeof window.WK_getProductTypePageUrl === 'function')
                 ? window.WK_getProductTypePageUrl(p)
                 : '';
-            const typeUrl = typeUrlRaw ? apLocalizedPageHref(typeUrlRaw) : '';
             const detailUrl = preferredSku
                 ? buildUnifiedDetailUrlFromSku(preferredSku)
                 : apLocalizedPageHref(`/all-products.html?cat=${encodeURIComponent(p.category || 'all')}`);
+            const staticFoldingPage = /^200[123]$/.test(preferredSku) && detailUrl.includes('/products/');
+            const typeUrl = typeUrlRaw && !staticFoldingPage ? apLocalizedPageHref(typeUrlRaw) : '';
             const browseUrl = typeUrl || detailUrl;
             const browseTranslate = typeUrl ? 'view_type_button' : 'view_details';
             const browseClass = typeUrl ? 'btn btn-secondary product-type-btn' : 'btn btn-secondary product-details-btn';
@@ -1430,7 +1431,7 @@
                 emptyState.setAttribute('hidden', '');
                 emptyState.setAttribute('aria-hidden', 'true');
             }
-            grid.innerHTML = '<p class="wk-disclaimer" data-translate="ap_no_catalog_data">Product catalog is loading or temporarily unavailable. Please refresh or contact us for a list.</p>';
+            grid.insertAdjacentHTML('afterbegin', '<p class="wk-disclaimer" data-translate="ap_no_catalog_data">Product catalog is loading or temporarily unavailable. Please refresh or contact us for a list.</p>');
             return;
         }
         

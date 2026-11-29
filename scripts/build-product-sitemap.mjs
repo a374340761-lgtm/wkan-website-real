@@ -218,8 +218,10 @@ function writeProductOutputs(pm) {
 
 const { pm, staticSlugs } = loadProductManager();
 const edgePath = path.join(ROOT, 'deploy/product-redirects/catalog.mjs');
+const { locales } = JSON.parse(fs.readFileSync(path.join(ROOT, 'scripts/six-language-config.json'), 'utf8'));
+const staticLocales = ['', 'zh', 'de', 'es', ...Object.keys(locales)];
 const routes = Object.fromEntries(Object.entries(staticSlugs).map(([sku, slug]) => {
-  for (const locale of ['', 'zh']) {
+  for (const locale of staticLocales) {
     if (!fs.existsSync(path.join(ROOT, locale, 'products', slug + '.html'))) {
       throw new Error(`Missing static destination for ${sku}: ${locale}/products/${slug}.html`);
     }
@@ -229,7 +231,7 @@ const routes = Object.fromEntries(Object.entries(staticSlugs).map(([sku, slug]) 
 const accepted = [...new Set(pm.products.flatMap(product => [
   String(product.sku || '').trim(), String(product.id),
 ]).concat(Object.keys(LEGACY_MERGED)))].filter(Boolean).sort();
-const manifest = `export const staticProducts = ${JSON.stringify(routes)};\nexport const acceptedSkus = ${JSON.stringify(accepted)};\n`;
+const manifest = `export const staticLocales = ${JSON.stringify(staticLocales)};\nexport const staticProducts = ${JSON.stringify(routes)};\nexport const acceptedSkus = ${JSON.stringify(accepted)};\n`;
 if (process.argv.includes('--check-edge')) {
   if (fs.readFileSync(edgePath, 'utf8').replace(/\r\n/g, '\n') !== manifest) {
     throw new Error('Stale edge catalog; run node scripts/build-product-sitemap.mjs --edge-only');

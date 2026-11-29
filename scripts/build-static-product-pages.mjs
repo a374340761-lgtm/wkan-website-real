@@ -5,6 +5,11 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const ORIGIN = 'https://www.waikwantent.com';
+const config = JSON.parse(fs.readFileSync(path.join(ROOT, 'scripts/six-language-config.json'), 'utf8'));
+const foldingLocales = JSON.parse(fs.readFileSync(path.join(ROOT, 'scripts/folding-product-locales.json'), 'utf8'));
+const siteLocales = { en: 'en', zh: 'zh-CN', de: 'de', es: 'es',
+  ...Object.fromEntries(Object.entries(config.locales).map(([code, item]) => [code, item.hreflang])) };
+const localePrefix = lang => lang === 'en' ? '' : '/' + lang;
 const GTM_ID = 'GTM-TVQFLJP7';
 const GTM_HEAD = `<!-- Google Consent Mode default -->
 <script>
@@ -397,16 +402,16 @@ function esc(value) {
   return String(value ?? '').replace(/[&<>"']/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
 }
 
-function schema(product, lang, url, otherUrl) {
-  const text = product[lang];
-  const home = lang === 'zh' ? `${ORIGIN}/zh/` : `${ORIGIN}/`;
-  const products = lang === 'zh' ? `${ORIGIN}/zh/all-products.html` : `${ORIGIN}/all-products.html`;
+function schema(product, lang, url, text = product[lang]) {
+  const homeLabel = { de: 'Startseite', es: 'Inicio', fr: 'Accueil', it: 'Pagina iniziale', pt: 'Início', nl: 'Startpagina', sv: 'Startsida', da: 'Forside', ru: 'Главная', zh: '首页' };
+  const home = `${ORIGIN}${localePrefix(lang)}/`;
+  const products = home + 'all-products.html';
   return JSON.stringify({
     '@context': 'https://schema.org', '@graph': [
-      { '@type': 'WebPage', '@id': `${url}#webpage`, url, name: text.title, description: text.description, inLanguage: lang === 'zh' ? 'zh-CN' : 'en', isPartOf: { '@id': `${ORIGIN}/#website` } },
+      { '@type': 'WebPage', '@id': `${url}#webpage`, url, name: text.title, description: text.description, inLanguage: siteLocales[lang], isPartOf: { '@id': `${ORIGIN}/#website` } },
       { '@type': 'BreadcrumbList', itemListElement: [
-        { '@type': 'ListItem', position: 1, name: lang === 'zh' ? '首页' : 'Home', item: home },
-        { '@type': 'ListItem', position: 2, name: lang === 'zh' ? '产品目录' : 'Products', item: products },
+        { '@type': 'ListItem', position: 1, name: homeLabel[lang] || 'Home', item: home },
+        { '@type': 'ListItem', position: 2, name: foldingLocales[lang]?.catalog || (lang === 'zh' ? '产品目录' : 'Products'), item: products },
         { '@type': 'ListItem', position: 3, name: text.name, item: url },
       ] },
       { '@type': 'Product', '@id': `${url}#product`, name: text.name, sku: product.sku, model: product.model, url, description: text.description, image: `${ORIGIN}${product.image}`, brand: { '@type': 'Brand', name: 'WaiKwan' }, manufacturer: { '@type': 'Organization', name: 'Guangxi WaiKwan Tent Manufacturing Co., Ltd', url: ORIGIN } },
@@ -424,9 +429,10 @@ function basePage(product, lang) {
   const productsHref = zh ? '/zh/all-products.html' : '/all-products.html';
   const quoteLabel = product.internalCatalogKey || product.catalogIdentifier ? text.name : text.name.includes(product.sku) ? text.name : `${text.name} SKU ${product.sku}`;
   const contactHref = `${zh ? '/zh' : ''}/contact-us.html?product=${encodeURIComponent(quoteLabel)}#getQuoteForm`;
-  const rows = product.specs
+  const reviewedTable = product.series ? verifiedContext.window.WK_renderVerifiedSpecs(product.sku, lang) : '';
+  const rows = reviewedTable || (product.specs
     ? `<div class="table-wrap"><table><thead><tr>${(zh ? product.headersZh : product.headersEn).map((h) => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${product.specs.map((row) => `<tr>${row.map((cell) => `<td>${esc(cell)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`
-    : `<dl class="facts">${(zh ? product.factsZh : product.facts).map(([key, value]) => `<div><dt>${esc(key)}</dt><dd>${esc(value)}</dd></div>`).join('')}</dl>`;
+    : `<dl class="facts">${(zh ? product.factsZh : product.facts).map(([key, value]) => `<div><dt>${esc(key)}</dt><dd>${esc(value)}</dd></div>`).join('')}</dl>`);
   const imageNote = zh ? product.imageNoteZh : product.imageNoteEn;
   return `<!doctype html>
 <html lang="${zh ? 'zh-CN' : 'en'}">
@@ -445,7 +451,7 @@ ${GTM_HEAD}
   <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${esc(text.title)}"><meta name="twitter:description" content="${esc(text.description)}"><meta name="twitter:image" content="${ORIGIN}${product.image}">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/styles/main.css?v=20261108-german-menu"><link rel="sitemap" type="application/xml" href="/sitemap.xml">
   <style>.static-product{max-width:1180px;margin:0 auto;padding:120px 24px 64px}.crumbs{margin-bottom:28px;font-size:.95rem}.crumbs a{color:#7c1d1d}.product-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,1fr);gap:42px;align-items:center}.product-hero img{width:100%;max-height:520px;object-fit:contain;background:#f6f6f6;border-radius:12px}.eyebrow{color:#8f171b;font-weight:700;letter-spacing:.04em}.lead{font-size:1.12rem;line-height:1.75}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}.content-section{margin-top:52px}.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:#ddd}.facts div{background:#fff;padding:16px}.facts dt{font-weight:700}.facts dd{margin:6px 0 0}.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse}th,td{padding:12px;border:1px solid #ddd;text-align:left}th{background:#f3f3f3}.source-note{padding:18px;border-left:4px solid #a4161a;background:#fff6f3}.image-note{font-size:.9rem;color:#555}.product-photo-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}.product-photo-grid figure{margin:0;min-width:0}.product-photo-grid img{width:100%;height:360px;object-fit:contain;background:#f6f6f6;border-radius:8px}.product-photo-grid figcaption{padding:12px 0}.lang-link{margin-left:auto}@media(max-width:780px){.product-hero{grid-template-columns:1fr}.facts{grid-template-columns:1fr}.product-photo-grid{grid-template-columns:1fr}}</style>
-  <script type="application/ld+json">${schema(product, lang, url, otherUrl)}</script>
+  <script type="application/ld+json">${schema(product, lang, url)}</script>
   <script src="/scripts/analytics.js?v=20260930-ga4-consent" defer></script>
   <script src="/scripts/main.js?v=20261112-inflatable-r1" defer></script>
 </head>
@@ -455,7 +461,7 @@ ${GTM_BODY}
   <main class="static-product">
     <nav class="crumbs" aria-label="${zh ? '面包屑' : 'Breadcrumb'}"><a href="${homeHref}">${zh ? '首页' : 'Home'}</a> / <a href="${productsHref}">${zh ? '产品目录' : 'Products'}</a> / <span>${esc(text.name)}</span></nav>
     <article>
-      <div class="product-hero"><div><img src="${product.image}" alt="${esc(text.name)}" width="${product.imageWidth || 800}" height="${product.imageHeight || 800}" fetchpriority="high">${imageNote ? `<p class="image-note">${esc(imageNote)}</p>` : ''}</div><div><p class="eyebrow">${product.internalCatalogKey ? (zh ? '普通黑金刚 · 3×3 米扁管架' : 'Standard Black · 3×3 m flat-tube frame') : product.catalogIdentifier ? esc(text.name) : `SKU ${esc(product.sku)} · ${esc(product.model)}`}</p><h1>${esc(text.name)}</h1><p class="lead">${esc(text.intro)}</p><div class="actions"><a class="btn btn-primary" href="${contactHref}">${zh ? '获取报价' : 'Request a Quote'}</a><a class="btn btn-secondary" href="${productsHref}">${zh ? '查看全部产品' : 'View All Products'}</a></div></div></div>
+      <div class="product-hero"><div><img src="${product.image}" alt="${esc(text.name)}" width="${product.imageWidth || 800}" height="${product.imageHeight || 800}" fetchpriority="high">${imageNote ? `<p class="image-note">${esc(imageNote)}</p>` : ''}</div><div><p class="eyebrow">${product.internalCatalogKey ? (zh ? '普通黑金刚 · 3×3 米扁管架' : 'Standard Black · 3×3 m flat-tube frame') : product.catalogIdentifier ? esc(text.name) : `SKU ${esc(product.sku)} · ${esc(product.model)}`}</p><h1>${esc(text.name)}</h1><p class="lead">${esc(text.intro)}</p><div class="actions"><a class="btn btn-primary" href="${contactHref}">${zh ? '获取报价' : 'Request a Quote'}</a><a class="btn btn-secondary" href="${productsHref}">${zh ? '查看全部产品' : 'View All Products'}</a>${product.series ? `<a class="btn btn-secondary" href="${pathPrefix}/tent-type.html?type=${product.series}">${zh ? '系列图片与配置' : 'Series photos and configuration'}</a>` : ''}</div></div></div>
       <section class="content-section"><h2>${zh ? '已确认规格' : 'Confirmed specifications'}</h2>${rows}</section>
       ${product.gallery ? `<section class="content-section"><h2>${zh ? '产品实拍与结构细节' : 'Real product photographs and frame details'}</h2><div class="product-photo-grid">${product.gallery.map(photo => `<figure><a href="${esc(photo.src)}"><img src="${esc(photo.src)}" alt="${esc(text.name + ' — ' + photo[lang])}" width="${photo.width || product.imageWidth}" height="${photo.height || product.imageHeight}" loading="lazy" decoding="async"></a><figcaption>${esc(photo[lang])}</figcaption></figure>`).join('')}</div></section>` : ''}
       <section class="content-section"><h2>${zh ? '常见应用' : 'Common applications'}</h2><ul>${text.applications.map((item) => `<li>${esc(item)}</li>`).join('')}</ul></section>
@@ -470,6 +476,7 @@ ${GTM_BODY}
 
 // Use the established tent page shell and gallery for this folding-frame product.
 function page(product, lang) {
+  if (product.series && foldingLocales[lang]) return localizedFoldingPage(product, lang);
   const original = basePage(product, lang);
   if (product.slug === '1x1m-40mm-aluminum-market-stall') return marketStallPage(product, lang, original);
   if (product.slug === 'curved-fabric-banner-stand') return displayProductPage(product, lang, original);
@@ -612,9 +619,135 @@ const verifiedData = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/product-sp
 const verifiedContext = {window:{}};
 vm.createContext(verifiedContext);
 vm.runInContext(`const WK_VERIFIED_SPECIFICATIONS = ${JSON.stringify(verifiedData)};\n${fs.readFileSync(path.join(ROOT, 'scripts/verified-specifications-runtime.js'), 'utf8')}`, verifiedContext);
+// Use the catalog for product copy and the reviewed source for configuration tables.
+const catalog = { console, document: { head: { appendChild() {} }, createElement() { return {}; }, addEventListener() {} } };
+catalog.window = catalog;
+vm.createContext(catalog);
+vm.runInContext(fs.readFileSync(path.join(ROOT, 'scripts/products.js'), 'utf8')
+  + '\nwindow.productManager = new ProductManager();', catalog);
+
+for (const [sku, series, width, height, tubeEn, tubeZh] of [
+  ['2001', 'folding30', 1024, 1024, '30 mm square steel', '30 毫米方管钢架'],
+  ['2002', 'folding40', 1536, 1024, '40 mm hexagonal aluminum', '40 毫米六角铝架'],
+  ['2003', 'folding50', 737, 596, '50 mm hexagonal aluminum', '50 毫米六角铝架'],
+]) {
+  const item = catalog.productManager.products.find(product => String(product.id) === sku);
+  const slug = catalog.WK_STATIC_PRODUCT_SLUGS[sku];
+  if (!slug || !verifiedData.products[sku]?.length || !item?.image) {
+    throw new Error(`Missing catalog route, image or reviewed specifications for SKU ${sku}`);
+  }
+  const image = '/' + item.image;
+  if (!fs.existsSync(path.join(ROOT, item.image))) throw new Error(`Missing image: ${image}`);
+  STATIC_PRODUCTS.push({
+    sku, slug, series, image, imageWidth: width, imageHeight: height, model: item.model,
+    en: {
+      name: `${item.model} ${tubeEn} Pop-Up Canopy Tent`,
+      title: `${item.model} ${tubeEn} Pop-Up Canopy Tent | WaiKwan`,
+      description: `Compare ${item.model} ${tubeEn} pop-up canopy sizes, reference weights and export carton specifications. Request a quote for your configuration.`,
+      intro: item.descriptionEn,
+      applications: ['Portable event shelters', 'Custom-printed canopy kits for distributors'],
+      note: 'Quote the exact configuration shown in the table. Check the frame and canopy separately when comparing weights or packing dimensions.',
+    },
+    zh: {
+      name: `${item.model} ${tubeZh}快开帐篷`,
+      title: `${item.model} ${tubeZh}快开帐篷｜伟群帐篷`,
+      description: `对比 ${item.model} ${tubeZh}快开帐篷的型号、尺寸、参考净重和出口箱规，并按所需配置询价。`,
+      intro: item.descriptionZh,
+      applications: ['便携活动遮阳', '经销商定制印刷篷套装'],
+      note: '询价请注明表中具体配置。对比重量或装箱尺寸时，请分别确认框架和顶布。',
+    },
+  });
+}
+
+function languageLinks(product, lang) {
+  const label = foldingLocales[lang]?.languages || (lang === 'zh' ? '语言' : 'Languages');
+  const links = Object.entries(siteLocales).map(([code, hreflang]) => {
+    const name = { en: 'English', zh: '中文' }[code] || foldingLocales[code].language;
+    return `<a href="${localePrefix(code)}/products/${product.slug}.html" lang="${hreflang}" hreflang="${hreflang}"${code === lang ? ' aria-current="page"' : ''}>${esc(name)}</a>`;
+  });
+  return `<nav class="content-section" aria-label="${esc(label)}"><p>${esc(label)}</p><p>${links.join(' · ')}</p></nav>`;
+}
+
+function localizedFoldingPage(product, lang) {
+  const ui = foldingLocales[lang];
+  const prefix = localePrefix(lang);
+  const url = `${ORIGIN}${prefix}/products/${product.slug}.html`;
+  const frame = ui.frames[['2001', '2002', '2003'].indexOf(product.sku)];
+  const name = `${ui.product} ${product.model} — ${frame}`;
+  const text = { name, title: name + ' | WaiKwan', description: name + '. ' + ui.description };
+  const quote = `${prefix}/contact-us.html?product=${encodeURIComponent(name + ' SKU ' + product.sku)}#getQuoteForm`;
+  const template = fs.readFileSync(path.join(ROOT, lang, 'tent-type.html'), 'utf8');
+  const library = fs.readFileSync(path.join(ROOT, lang, 'specifications-packing.html'), 'utf8');
+  const groups = [...library.matchAll(new RegExp(`<details[^>]*id="spec-group-${product.sku}-[0-9]+"[^>]*>[\\s\\S]*?</details>`, 'g'))];
+  const reviewed = verifiedData.products[product.sku];
+  if (groups.length !== reviewed.length) throw new Error(`Missing localized specification group: ${lang} ${product.sku}`);
+  const tables = groups.map(([group], index) => {
+    const title = group.match(/<summary><span>([^<]+)<\/span>/)?.[1];
+    const table = group.match(/<table>[\s\S]*?<\/table>/)?.[0];
+    const hints = [...group.matchAll(/<p class="spec-library-note">[\s\S]*?<\/p>/g)].map(match => match[0]);
+    const region = `wk-folding-specs-${index}`;
+    if (!title || !table || (table.match(/<tr>/g)?.length || 0) !== reviewed[index].rows.length + 1) {
+      throw new Error(`Invalid localized specification table: ${lang} ${product.sku} ${index}`);
+    }
+    return `<section><h3 id="${region}">${title}</h3>${hints[0] || ''}<div class="tent-type-detail__tableWrap" role="region" aria-labelledby="${region}" tabindex="0"><table class="pdp-spec-table" style="min-width:40rem">${table.slice('<table>'.length)}</div>${hints.slice(1).join('')}</section>`;
+  }).join('\n');
+
+  const base = basePage(product, 'en');
+  const style = base.match(/<style>[\s\S]*?<\/style>/)[0];
+  const shell = template.match(/<body[^>]*>([\s\S]*?)<main>/)[1]
+    .replace(/<!-- Google Tag Manager \(noscript\) -->[\s\S]*?<!-- End Google Tag Manager \(noscript\) -->/, '').trimStart();
+  const footer = template.slice(template.indexOf('<section class="contact-bottom">'), template.indexOf('</main>'));
+  const scripts = [...template.matchAll(/<script[^>]*src="[^"]*\/(?:[\w-]+-(?:dictionary|localization)|bilingual-routing|analytics|cart|main|multilang|get-quote-footer)\.js(?:\?[^"]*)?"[^>]*><\/script>/g)].map(match => match[0]).join('\n');
+  return `<!doctype html>
+<html lang="${siteLocales[lang]}">
+<head>
+${GTM_HEAD}
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>${esc(text.title)}</title>
+<meta name="description" content="${esc(text.description)}">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="${url}">
+<meta property="og:type" content="product">
+<meta property="og:title" content="${esc(text.title)}">
+<meta property="og:description" content="${esc(text.description)}">
+<meta property="og:url" content="${url}">
+<meta property="og:image" content="${ORIGIN}${product.image}">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="sitemap" type="application/xml" href="/sitemap.xml">
+<link rel="stylesheet" href="/styles/main.css?v=${config.version}">
+<link rel="stylesheet" href="/styles/multilang.css">
+<link rel="stylesheet" href="/styles/cart.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+${style}
+<script type="application/ld+json">${schema(product, lang, url, text)}</script>
+</head>
+<body>
+${GTM_BODY}
+${shell}
+<main class="static-product">
+<article>
+<div class="product-hero"><img src="${product.image}" width="${product.imageWidth}" height="${product.imageHeight}" alt="${esc(name)}" fetchpriority="high">
+<div><p class="eyebrow">SKU ${product.sku} · ${product.model}</p><h1>${esc(name)}</h1><p class="lead">${esc(ui.description)}</p>
+<div class="actions"><a class="btn btn-primary" href="${quote}">${esc(ui.quote)}</a>
+<a class="btn btn-secondary" href="${prefix}/tent-type.html?type=${product.series}">${esc(ui.series)}</a>
+<a class="btn btn-secondary" href="${prefix}/all-products.html?cat=tents">${esc(ui.catalog)}</a></div></div></div>
+<section class="content-section"><h2>${esc(ui.specs)}</h2>${tables}
+<p><a href="${prefix}/specifications-packing.html#spec-${product.sku}">${esc(ui.packing)}</a></p></section>
+<section class="content-section source-note"><h2>${esc(ui.order)}</h2><p>${esc(ui.note)}</p></section>
+</article>
+${languageLinks(product, lang)}
+</main>
+${footer}
+${scripts}
+</body>
+</html>
+`;
+}
+
 function applyReviewedStaticFacts(product) {
   const groups = verifiedData.products[String(product.sku)];
-  if (!groups?.length || product.internalCatalogKey) return;
+  if (!groups?.length || product.internalCatalogKey || product.series) return;
   const g = groups[0], row = g.rows[0];
   product.facts = g.columns.filter(c => row[c.key]).map(c => [c.en, row[c.key]]);
   product.factsZh = g.columns.filter(c => row[c.key]).map(c => [c.zh, row[c.key]]);
@@ -630,7 +763,7 @@ function applyReviewedStaticFacts(product) {
   }
 }
 function appendReviewedStaticSpecs(html, product, lang) {
-  const specs = verifiedContext.window.WK_renderVerifiedSpecs(product.sku, lang);
+  const specs = product.series ? '' : verifiedContext.window.WK_renderVerifiedSpecs(product.sku, lang);
   return specs ? html.replace('</main>', `${specs}\n</main>`) : html;
 }
 
@@ -638,17 +771,16 @@ const check = process.argv.includes('--check');
 let failed = false;
 for (const product of STATIC_PRODUCTS) {
   applyReviewedStaticFacts(product);
-  for (const lang of ['en', 'zh']) {
-    const rel = `${lang === 'zh' ? 'zh/' : ''}products/${product.slug}.html`;
+  for (const lang of product.series ? Object.keys(siteLocales) : ['en', 'zh']) {
+    const rel = `${localePrefix(lang)}/products/${product.slug}.html`.slice(1);
     const dest = path.join(ROOT, rel);
     let output = appendReviewedStaticSpecs(page(product, lang), product, lang).replace(/[ \t]+$/gm, '');
-    const config = JSON.parse(fs.readFileSync(path.join(ROOT, 'scripts/six-language-config.json'), 'utf8'));
+    if (product.series && !foldingLocales[lang]) output = output.replace('</main>', languageLinks(product, lang) + '\n</main>');
     const suffix = `products/${product.slug}.html`;
-    const locales = [['en', ''], ['zh-CN', 'zh'], ['de', 'de'], ['es', 'es'],
-      ...Object.entries(config.locales).map(([code, item]) => [item.hreflang, code])];
     output = output.replace(/<link\b(?=[^>]*\brel=["']alternate["'])(?=[^>]*\bhreflang=)[^>]*>\s*/gi, '');
-    const tags = locales.filter(([, prefix]) => fs.existsSync(path.join(ROOT, prefix, suffix)))
-      .map(([language, prefix]) => `<link rel="alternate" hreflang="${language}" href="${ORIGIN}/${prefix ? prefix + '/' : ''}${suffix}"/>\n`).join('')
+    const tags = Object.entries(siteLocales)
+      .filter(([code]) => product.series || code === 'en' || code === 'zh' || fs.existsSync(path.join(ROOT, code, suffix)))
+      .map(([code, language]) => `<link rel="alternate" hreflang="${language}" href="${ORIGIN}${localePrefix(code)}/${suffix}"/>\n`).join('')
       + `<link rel="alternate" hreflang="x-default" href="${ORIGIN}/${suffix}"/>\n`;
     output = output.replace('</head>', tags + '</head>');
     output = output.replace(/(scripts\/(?:bilingual-routing|multilang|products|all-products|cart|contact|customizer|product-search|seo)\.js)(?:\?v=[^"'\s<>]+)?/g, `$1?v=${config.version}`);
@@ -665,5 +797,58 @@ for (const product of STATIC_PRODUCTS) {
     }
   }
 }
+// The initial grid remains usable before the searchable catalog starts.
+const representativeSlugs = [
+  'curved-fabric-banner-stand', 'floor-standing-seg-light-box-wk-is004',
+  'folding-chair-31007', 'round-water-weight-bucket-9004', 'semi-circle-race-gate-9403',
+];
+const grid = /(<div\b[^>]*\bid="productsGrid"[^>]*>)(?:\s*<!-- static catalog cards -->[\s\S]*?<!-- end static catalog cards -->)?\s*(<\/div>)/;
+for (const locale of Object.keys(siteLocales)) {
+  const prefix = localePrefix(locale);
+  const products = STATIC_PRODUCTS.filter(product => representativeSlugs.includes(product.slug) || product.series);
+  const cards = products.flatMap(product => {
+    const href = `${prefix}/products/${product.slug}.html`;
+    const filename = path.join(ROOT, href.slice(1));
+    if (!fs.existsSync(filename)) return [];
+    const title = fs.readFileSync(filename, 'utf8').match(/<h1\b[^>]*>([^<]+)<\/h1>/i)?.[1];
+    if (!title) throw new Error(`Missing product heading: ${href}`);
+    return [`                    <article class="ap-card"><div class="ap-img"><img src="${esc(product.image)}" alt="" loading="lazy" decoding="async"></div><div class="ap-body"><h3><a href="${href}">${title}</a></h3></div></article>`];
+  });
+  const file = path.join(ROOT, prefix.slice(1), 'all-products.html');
+  const source = fs.readFileSync(file, 'utf8');
+  if (!grid.test(source) || !cards.length) throw new Error(`Missing product grid or static cards: ${file}`);
+  const updated = source.replace(grid, (_, opening, closing) =>
+    `${opening}\n                    <!-- static catalog cards -->\n${cards.join('\n')}\n                    <!-- end static catalog cards -->\n                ${closing}`);
+  if (source.replace(/\r\n/g, '\n') !== updated.replace(/\r\n/g, '\n')) {
+    if (check) {
+      console.error(`Out of date: ${path.relative(ROOT, file)}`);
+      failed = true;
+    } else {
+      fs.writeFileSync(file, updated.replace(/\r?\n/g, source.includes('\r\n') ? '\r\n' : '\n'), 'utf8');
+    }
+  }
+}
+// The header language menu uses these manifests to keep buyers on the same SKU.
+const foldingPaths = STATIC_PRODUCTS.filter(product => product.series)
+  .map(product => `/products/${product.slug}.html`);
+for (const lang of ['zh', ...Object.keys(foldingLocales)]) {
+  const relative = `${lang}/locale-map.json`;
+  const file = path.join(ROOT, relative);
+  if (!fs.existsSync(file)) continue;
+  const manifest = JSON.parse(fs.readFileSync(file, 'utf8'));
+  const missing = foldingPaths.filter(route => !manifest.paths.includes(route));
+  if (!missing.length) continue;
+  if (check) {
+    console.error(`Missing product routes: ${relative}`);
+    failed = true;
+  } else {
+    const source = fs.readFileSync(file, 'utf8');
+    const paths = [...manifest.paths, ...missing].sort();
+    fs.writeFileSync(file, source.replace(/("paths"\s*:\s*)\[[^\]]*\]/, (_, key, offset, original) => {
+      const spaced = original.slice(offset + key.length).startsWith('["/", ');
+      return key + '[' + paths.map(route => JSON.stringify(route)).join(spaced ? ', ' : ',') + ']';
+    }), 'utf8');
+  }
+}
 if (failed) process.exit(1);
-if (check) console.log(`OK: ${STATIC_PRODUCTS.length * 2} static product pages are current.`);
+if (check) console.log('OK: static product pages and localized catalog cards are current.');

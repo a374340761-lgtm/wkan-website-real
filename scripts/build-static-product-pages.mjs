@@ -268,9 +268,12 @@ export const STATIC_PRODUCTS = [
   },
   {
     sku: 'WK-IS004', slug: 'floor-standing-seg-light-box-wk-is004', model: 'WK-IS004',
-    en: { name: 'Floor-standing SEG Light Box WK-IS004', title: 'Floor-standing SEG Light Box WK-IS004 | WaiKwan', description: 'Floor-standing SEG light box display with a 100 × 200 cm graphic, quick-change fabric and optional LED backlighting for retail and showrooms.', intro: 'WK-IS004 is a floor-standing SEG light box for a large 100 × 200 cm fabric graphic. The graphic is replaceable and LED backlighting is optional.', applications: ['Retail flagship stores', 'Showrooms and exhibitions', 'Indoor brand advertising'], note: 'Specify whether lighting is required, the print artwork, quantity, destination and installation needs when requesting a quote.' },
-    zh: { name: '落地式 SEG 卡布灯箱 WK-IS004', title: '落地式 SEG 卡布灯箱 WK-IS004｜伟群帐篷', description: '落地式 SEG 卡布灯箱，画面 100 × 200 cm，支持快速换画及选配 LED 背光，适合门店和展厅。', intro: 'WK-IS004 是面向 100 × 200 cm 大画面的落地式 SEG 卡布灯箱，画面可更换，并可选配 LED 背光。', applications: ['旗舰门店', '展厅及展会', '室内品牌广告'], note: '询价时请注明是否需要背光、画面文件、数量、目的地及安装要求。' },
+    en: { name: 'Floor-standing SEG Light Box WK-IS004', title: 'Floor-standing SEG Light Box WK-IS004 | WaiKwan', description: 'Floor-standing SEG light box display with a 100 × 200 cm graphic, quick-change fabric and optional LED backlighting for retail and showrooms.', intro: 'WK-IS004 is a floor-standing SEG light box for a large 100 × 200 cm fabric graphic. The graphic is replaceable and LED backlighting is optional.', applications: ['Retail flagship stores', 'Showrooms and exhibitions', 'Indoor brand advertising'], note: 'Request the finished artwork template and silicone edge profile for the frame before printing. For LED configurations, confirm the power supply and plug for the destination. Include quantity, installation needs and destination, then confirm carton dimensions, count and gross weight in the quotation.' },
+    zh: { name: '落地式 SEG 卡布灯箱 WK-IS004', title: '落地式 SEG 卡布灯箱 WK-IS004｜伟群帐篷', description: '落地式 SEG 卡布灯箱，画面 100 × 200 cm，支持快速换画及选配 LED 背光，适合门店和展厅。', intro: 'WK-IS004 是面向 100 × 200 cm 大画面的落地式 SEG 卡布灯箱，画面可更换，并可选配 LED 背光。', applications: ['旗舰门店', '展厅及展会', '室内品牌广告'], note: '印刷前请索取对应框架的成品画稿模板，并确认硅胶条截面。选配 LED 时，请确认适合目的地的电源和插头。询价时注明数量、安装要求和目的地，并确认外箱尺寸、箱数和毛重。' },
     image: '/images/products/displays/tension-fabric-displays/wk-is004hero.jpg',
+    specSheet: '/output/pdf/WaiKwan-WK-IS004-specifications.pdf',
+    installationGuide: '/news/seg-light-box-installation-maintenance.html',
+    trackQuoteSource: true,
     facts: [['Model', 'WK-IS004'], ['Graphic size', '100 × 200 cm'], ['Graphic', 'Fabric / SEG graphic'], ['Backlight', 'Optional LED'], ['Base', 'Floor-standing, for large-format long-term display']],
     factsZh: [['型号', 'WK-IS004'], ['画面尺寸', '100 × 200 cm'], ['画面', '布画 / SEG 卡布画面'], ['背光', '可选 LED'], ['底座', '落地底座，适合大画面长期陈列']],
   },
@@ -428,7 +431,12 @@ function basePage(product, lang) {
   const homeHref = zh ? '/zh/' : '/';
   const productsHref = zh ? '/zh/all-products.html' : '/all-products.html';
   const quoteLabel = product.internalCatalogKey || product.catalogIdentifier ? text.name : text.name.includes(product.sku) ? text.name : `${text.name} SKU ${product.sku}`;
-  const contactHref = `${zh ? '/zh' : ''}/contact-us.html?product=${encodeURIComponent(quoteLabel)}#getQuoteForm`;
+  const quoteSource = product.trackQuoteSource ? `&amp;source=${encodeURIComponent(`${pathPrefix}/products/${product.slug}.html`)}` : '';
+  const contactHref = `${pathPrefix}/contact-us.html?product=${encodeURIComponent(quoteLabel)}${quoteSource}#getQuoteForm`;
+  const modelResources = [
+    product.specSheet && `<li><a href="${product.specSheet}" download>${zh ? `下载 ${esc(product.sku)} 规格单（PDF）` : `Download ${esc(product.sku)} specification sheet (PDF)`}</a></li>`,
+    product.installationGuide && `<li><a href="${pathPrefix}${product.installationGuide}">${zh ? '查看安装与维护指南' : 'Read the installation and maintenance guide'}</a></li>`,
+  ].filter(Boolean).join('');
   const reviewedTable = product.series ? verifiedContext.window.WK_renderVerifiedSpecs(product.sku, lang) : '';
   const rows = reviewedTable || (product.specs
     ? `<div class="table-wrap"><table><thead><tr>${(zh ? product.headersZh : product.headersEn).map((h) => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${product.specs.map((row) => `<tr>${row.map((cell) => `<td>${esc(cell)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`
@@ -465,7 +473,7 @@ ${GTM_BODY}
       <section class="content-section"><h2>${zh ? '已确认规格' : 'Confirmed specifications'}</h2>${rows}</section>
       ${product.gallery ? `<section class="content-section"><h2>${zh ? '产品实拍与结构细节' : 'Real product photographs and frame details'}</h2><div class="product-photo-grid">${product.gallery.map(photo => `<figure><a href="${esc(photo.src)}"><img src="${esc(photo.src)}" alt="${esc(text.name + ' — ' + photo[lang])}" width="${photo.width || product.imageWidth}" height="${photo.height || product.imageHeight}" loading="lazy" decoding="async"></a><figcaption>${esc(photo[lang])}</figcaption></figure>`).join('')}</div></section>` : ''}
       <section class="content-section"><h2>${zh ? '常见应用' : 'Common applications'}</h2><ul>${text.applications.map((item) => `<li>${esc(item)}</li>`).join('')}</ul></section>
-      <section class="content-section"><h2>${zh ? '询价资料与采购确认' : 'Quotation documents and order checks'}</h2><p>${zh ? '请发送型号、数量、目的地及画面文件；目录未列出的材质、安装或包装参数请在报价中逐项确认。' : 'Send the model, quantity, destination and artwork. Confirm materials, installation details and packing values that are not listed in the catalog in the written quotation.'}</p><ul><li><a href="/${encodeURI('广西伟群帐篷制造有限公司2025改.pdf')}">${zh ? '下载公司产品目录 PDF（2025版）' : 'Download the company product catalog PDF (2025 edition)'}</a></li><li><a href="${zh ? '/zh' : ''}/faq-artwork-files.html">${zh ? '画面文件准备要求' : 'Artwork file preparation'}</a></li><li><a href="${zh ? '/zh' : ''}/faq-shipping.html">${zh ? '包装与运输询价信息' : 'Packing and shipping questions'}</a></li></ul></section>
+      <section class="content-section"><h2>${zh ? '询价资料与采购确认' : 'Quotation documents and order checks'}</h2><p>${zh ? '请发送型号、数量、目的地及画面文件；目录未列出的材质、安装或包装参数请在报价中逐项确认。' : 'Send the model, quantity, destination and artwork. Confirm materials, installation details and packing values that are not listed in the catalog in the written quotation.'}</p><ul>${modelResources}<li><a href="/${encodeURI('广西伟群帐篷制造有限公司2025改.pdf')}">${zh ? '下载公司产品目录 PDF（2025版）' : 'Download the company product catalog PDF (2025 edition)'}</a></li><li><a href="${zh ? '/zh' : ''}/faq-artwork-files.html">${zh ? '画面文件准备要求' : 'Artwork file preparation'}</a></li><li><a href="${zh ? '/zh' : ''}/faq-shipping.html">${zh ? '包装与运输询价信息' : 'Packing and shipping questions'}</a></li></ul></section>
       <section class="content-section source-note"><h2>${zh ? '询价前说明' : 'Before requesting a quote'}</h2><p>${esc(text.note)}</p><p>${zh ? '本页参数来自伟群当前产品目录记录；未列出的参数请以书面报价确认为准。' : 'Specifications on this page come from WaiKwan’s current product catalog record. Confirm unlisted details in the written quotation.'}</p></section>
     </article>
   </main>

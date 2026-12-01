@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
 import { fileURLToPath } from 'node:url';
+import { syncLocalizedSegProcurement } from './seg-procurement-locales.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const ORIGIN = 'https://www.waikwantent.com';
@@ -805,6 +806,8 @@ for (const product of STATIC_PRODUCTS) {
     }
   }
 }
+if (!syncLocalizedSegProcurement(ROOT, check)) failed = true;
+
 // The initial grid remains usable before the searchable catalog starts.
 const representativeSlugs = [
   'curved-fabric-banner-stand', 'floor-standing-seg-light-box-wk-is004',

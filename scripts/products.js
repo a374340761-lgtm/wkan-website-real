@@ -1888,6 +1888,49 @@ class ProductManager {
 
             // ===== Light Box Series (Catalog p23) =====
             {
+                id: 43008,
+                category: 'lightbox',
+                subcategory: 'gray-white-round-light-box',
+                nameEn: '50 cm Gray and White Round Light Box',
+                nameZh: '50 cm 灰白圆形灯箱',
+                shortEn: '50 cm round light box with a gray rim and white face.',
+                shortZh: '直径 50 cm，灰色边框搭配白色圆形灯面。',
+                descriptionEn: 'A 50 cm round advertising light box with a gray rim, a white face and two mounting brackets.',
+                descriptionZh: '直径 50 cm 的圆形广告灯箱，采用灰色边框和白色灯面，配有两个安装支架。',
+                image: 'images/products/light-box-series/gray-white-50cm-hero.webp',
+                images: [
+                    'images/products/light-box-series/gray-white-50cm-hero.webp',
+                    'images/products/light-box-series/gray-white-50cm-plug.webp',
+                    'images/products/light-box-series/50cm-light-box-open-cartons.webp',
+                    'images/products/light-box-series/50cm-light-box-cartons.webp'
+                ],
+                specsEn: { Diameter: '50 cm', Color: 'Gray rim, white face', Carton: '51 × 14 × 62 cm' },
+                specsZh: { '直径': '50 cm', '颜色': '灰色边框、白色灯面', '箱规': '51 × 14 × 62 cm' },
+                price: '询价'
+            },
+            {
+                id: 43009,
+                category: 'lightbox',
+                subcategory: 'black-white-rotating-light-box',
+                model: 'R50',
+                nameEn: '50 cm Black and White Rotating Light Box',
+                nameZh: '50 cm 黑白旋转灯箱',
+                shortEn: '50 cm rotating light box with a black frame and white face.',
+                shortZh: '直径 50 cm，黑色支架搭配白色旋转灯面。',
+                descriptionEn: 'The R50 rotating advertising light box has a 50 cm round white face, a black support frame and a rectangular mounting base.',
+                descriptionZh: 'R50 旋转广告灯箱，配有直径 50 cm 的圆形白色灯面、黑色支架和矩形安装底座。',
+                image: 'images/products/light-box-series/black-white-rotating-50cm-hero.webp',
+                images: [
+                    'images/products/light-box-series/black-white-rotating-50cm-hero.webp',
+                    'images/products/light-box-series/black-white-rotating-50cm-plug.webp',
+                    'images/products/light-box-series/50cm-light-box-open-cartons.webp',
+                    'images/products/light-box-series/50cm-light-box-cartons.webp'
+                ],
+                specsEn: { Diameter: '50 cm', Color: 'Black frame, white face', Carton: '61 × 17 × 67 cm' },
+                specsZh: { '直径': '50 cm', '颜色': '黑色支架、白色灯面', '箱规': '61 × 17 × 67 cm' },
+                price: '询价'
+            },
+            {
                 id: 43001,
                 category: 'lightbox',
                 subcategory: 'round-tube-light-box',

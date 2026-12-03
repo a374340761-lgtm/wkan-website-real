@@ -2153,6 +2153,8 @@ function enhanceFurnitureDropdown() {
 
 function enhanceLightboxDropdown() {
     const items = [
+        ['gray-white-round-light-box', null, '50 cm 灰白圆形灯箱', '50 cm Gray and White Round Light Box'],
+        ['black-white-rotating-light-box', null, '50 cm 黑白旋转灯箱', '50 cm Black and White Rotating Light Box'],
         ['base-style-variant', 'menu_lightbox_base_style_variant', '灯箱展示架', 'Light Box Stands'],
         ['round-tube-light-box', 'menu_lightbox_round_tube', '圆管灯箱系列', 'Round Tube Light Boxes'],
         ['aluminum-profile-seg-light-box', 'menu_lightbox_aluminum_profile', '铝型材卡布灯箱系列', 'Aluminum Profile SEG Light Boxes'],
@@ -2181,8 +2183,8 @@ function enhanceLightboxDropdown() {
         items.forEach(([category, key, zh, en]) => {
             const a = document.createElement('a');
             a.href = wkLocalizedInternalLinkSafe('/all-products.html?cat=lightbox&sub=' + category);
-            a.dataset.translate = key;
-            a.textContent = (window.wkI18n && window.wkI18n.t(key)) || (getCurrentLangSafe() === 'zh' ? zh : en);
+            if (key) a.dataset.translate = key;
+            a.textContent = (key && window.wkI18n && window.wkI18n.t(key)) || (getCurrentLangSafe() === 'zh' ? zh : en);
             submenu.appendChild(a);
         });
         wrapper.appendChild(submenu);

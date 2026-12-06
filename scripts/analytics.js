@@ -5,6 +5,8 @@
   const consentCookieName = 'wk_cookie_consent';
   const methods = {
     begin_lead: ['quote_page', 'product'],
+    canopy_cta_click: ['quote', 'compare_frames'],
+    quote_form_start: ['quote_form'],
     contact_click: ['whatsapp', 'email', 'phone'],
     generate_lead: ['quote_form'],
     file_download: ['catalog'],
@@ -83,6 +85,10 @@
   document.addEventListener('click', function (event) {
     const link = event.target && event.target.closest ? event.target.closest('a[href]') : null;
     if (!link) return;
+    const canopyAction = link.getAttribute('data-canopy-action');
+    if (canopyAction) {
+      window.wkTrackEvent('canopy_cta_click', { contact_method: canopyAction });
+    }
     let url;
     try { url = new URL(link.getAttribute('href'), window.location.href); } catch { return; }
     if (url.hostname === 'wa.me' || url.hostname === 'api.whatsapp.com') {
@@ -95,6 +101,14 @@
       window.wkTrackEvent('begin_lead', { contact_method: 'quote_page' });
     }
   });
+  const quoteForm = document.getElementById('getQuoteForm');
+  if (quoteForm) {
+    quoteForm.addEventListener('input', function trackQuoteStart() {
+      if (!readAnalyticsConsent()) return;
+      window.wkTrackEvent('quote_form_start', { contact_method: 'quote_form' });
+      quoteForm.removeEventListener('input', trackQuoteStart);
+    });
+  }
   document.addEventListener('wk:inquiry-success', function () {
     window.wkTrackEvent('generate_lead', { contact_method: 'quote_form' });
   });

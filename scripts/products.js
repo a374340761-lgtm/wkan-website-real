@@ -2891,7 +2891,7 @@ class ProductManager {
                 nameEn: 'Half wall blade-flag connector',
                 descriptionZh: '颜色:PC 重量:0.21KG 尺寸:40# / 50# 六棱角 箱规:45×40×30CM 箱规数量:100PCS 毛重:22KG',
                 descriptionEn: 'Color: PC, Weight: 0.21KG, Size: 40# / 50# hex, Carton: 45×40×30CM, Qty: 100PCS, G.W.: 22KG',
-                image: 'images/products/accessories/canopy-tent-accessories-and-replacement-parts.png',
+                image: 'images/products/accessories/half-wall-pc-connector-9014.webp',
                 grid: { row: 4, col: 2 },
                 specsZh: { Color: '待补充', Size: '待补充', Weight: '待补充', Carton: '待补充', Quantity: '待补充' },
                 specsEn: { Color: 'TBD', Size: 'TBD', Weight: 'TBD', Carton: 'TBD', Quantity: 'TBD' },
@@ -5600,8 +5600,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Shared with tent-type / accessories-page 24-grip grid: one PNG sprite, CSS background-position per cell.
     window.WK_ACCESSORY_SPRITE_SHEET_REL = 'images/products/accessories/canopy-tent-accessories-and-replacement-parts.png';
-    /** Keep dedicated photos: 9009 Tent blade flag connector, 9020 Blade flag connector (WK-T12). */
-    window.WK_ACCESSORY_SPRITE_EXCLUDE_IDS = new Set([9009, 9020]);
+    /** Keep dedicated photos: 9009 Tent blade flag connector, 9014 clear PC connector, 9020 Blade flag connector (WK-T12). */
+    window.WK_ACCESSORY_SPRITE_EXCLUDE_IDS = new Set([9009, 9014, 9020]);
 
     window.WK_isAccessorySpriteGridProduct = function (p) {
         const o = p || {};
@@ -5627,7 +5627,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Global helper: pick the best image for cards/listings.
     // - Racegate: use WK_RACEGATE_HERO_PATH (per `type`: v / o / semi).
-    // - Accessories (9001–9024 grip SKUs except 9009/9020): sprite sheet URL — UI must crop via WK_getAccessorySpriteBackground (matches 24-grip grid).
+    // - Accessories (9001–9024 grip SKUs except 9009/9014/9020): sprite sheet URL — UI must crop via WK_getAccessorySpriteBackground (matches 24-grip grid).
     // - Fallback: product.image or first of product.images.
     window.WK_getProductCardImage = function(product) {
         const p = product || {};

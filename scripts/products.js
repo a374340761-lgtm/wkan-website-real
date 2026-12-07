@@ -1893,6 +1893,7 @@ class ProductManager {
                 subcategory: 'gray-white-round-light-box',
                 nameEn: '50 cm Gray and White Round Light Box',
                 nameZh: '50 cm 灰白圆形灯箱',
+                searchableKeywords: ['灰白灯箱'],
                 shortEn: '50 cm round light box with a gray rim and white face.',
                 shortZh: '直径 50 cm，灰色边框搭配白色圆形灯面。',
                 descriptionEn: 'A 50 cm round advertising light box with a gray rim, a white face and two mounting brackets.',

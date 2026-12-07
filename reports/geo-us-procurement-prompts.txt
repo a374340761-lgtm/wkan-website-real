@@ -1,0 +1,40 @@
+Waikwan Tent GEO | US English procurement questions | 2026-12-07
+
+Run each question in a new ChatGPT Search or Perplexity session. Keep the market and question wording fixed. Record date, engine, run number, brand mention, waikwantent.com citation URL, competitor citations and answer link. Repeat each question three times per engine. Leave mention and citation results blank until a run is captured.
+
+10×10 custom canopy tents
+01. Which manufacturers supply custom 10×10 canopy tents to US distributors?
+02. Where can a US print shop source custom printed pop-up canopies in bulk?
+03. Which OEM suppliers offer printed canopy roofs and matching sidewalls?
+04. What should a distributor compare when sourcing steel versus aluminum 10×10 canopy frames?
+05. Which canopy tent manufacturers publish frame weights and shipping carton sizes?
+06. What information should I send to get a factory quote for custom 10×10 canopy tents?
+07. What is the difference between 300D and 600D canopy fabric for custom printing?
+
+Replacement beach flag hardware
+08. Where can US print shops buy replacement feather flag poles and bases wholesale?
+09. Which suppliers publish pole-to-base fit measurements for feather and teardrop flags?
+10. How can I check whether a replacement ground spike fits an existing feather flag pole?
+11. Where can a distributor source hardware-only feather flag kits in bulk?
+12. What measurements should I send when ordering a replacement teardrop flag pole?
+13. Which flag hardware suppliers offer cross bases and ground spikes for wholesale orders?
+14. What should a print shop check before fitting an existing feather flag graphic to a replacement pole?
+
+Tension fabric backwalls
+15. Who manufactures tension fabric backwalls in bulk for US event rental companies?
+16. Where can US print shops source straight and curved tension fabric display frames?
+17. Which tension fabric backwall suppliers publish model sizes and carton dimensions?
+18. How do I order a replacement fabric graphic for an existing trade show backwall frame?
+19. What specifications should I compare when importing portable fabric display walls?
+20. How should an event rental company specify spare parts and replacement graphics for a bulk backwall order?
+
+Public web search spot check, 2026-12-07
+10×10 canopy: Custom Tents publishes a dedicated wholesale-size page.
+https://www.customtents.com/10x10-canopy
+Replacement flag hardware: Sharper Printing publishes a wholesale replacement pole and hardware page.
+https://www.sharperprinting.com/product/feather-flag-pole-set
+Tension fabric walls: Venture Display describes trade-only straight and curved frames and graphic-only replacements.
+https://venturedisplay.com/pages/tension-fabric-displays
+WaiKwan’s 10×10 page appeared on a brand/domain-filtered web search.
+https://www.waikwantent.com/10x10-pop-up-canopy-tent.html
+These are public web search observations. Enter ChatGPT Search and Perplexity results in reports/geo/observation-log.csv after capturing answers from those products.

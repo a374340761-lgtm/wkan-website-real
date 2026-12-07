@@ -1,0 +1,203 @@
+{
+  "method": "HTTP request with OAI-SearchBot user-agent; no index status inferred",
+  "results": [
+    {
+      "url": "https://www.waikwantent.com/10x10-pop-up-canopy-tent.html",
+      "issues": [],
+      "status": 200,
+      "finalUrl": "https://www.waikwantent.com/10x10-pop-up-canopy-tent.html"
+    },
+    {
+      "url": "https://www.waikwantent.com/beach-flag-supplier.html",
+      "issues": [],
+      "status": 200,
+      "finalUrl": "https://www.waikwantent.com/beach-flag-supplier.html"
+    },
+    {
+      "url": "https://www.waikwantent.com/tension-fabric-backwall.html",
+      "issues": [],
+      "status": 200,
+      "finalUrl": "https://www.waikwantent.com/tension-fabric-backwall.html"
+    },
+    {
+      "url": "https://www.waikwantent.com/zh/10x10-pop-up-canopy-tent.html",
+      "issues": [],
+      "status": 200,
+      "finalUrl": "https://www.waikwantent.com/zh/10x10-pop-up-canopy-tent.html"
+    },
+    {
+      "url": "https://www.waikwantent.com/zh/beach-flag-supplier.html",
+      "issues": [],
+      "status": 200,
+      "finalUrl": "https://www.waikwantent.com/zh/beach-flag-supplier.html"
+    },
+    {
+      "url": "https://www.waikwantent.com/zh/tension-fabric-backwall.html",
+      "issues": [],
+      "status": 200,
+      "finalUrl": "https://www.waikwantent.com/zh/tension-fabric-backwall.html"
+    },
+    {
+      "url": "https://www.waikwantent.com/de/10x10-pop-up-canopy-tent.html",
+      "issues": [],
+      "status": 200,
+      "finalUrl": "https://www.waikwantent.com/de/10x10-pop-up-canopy-tent.html"
+    },
+    {
+      "url": "https://www.waikwantent.com/de/beach-flag-supplier.html",
+      "issues": [],
+      "status": 200,
+      "finalUrl": "https://www.waikwantent.com/de/beach-flag-supplier.html"
+    },
+    {
+      "url": "https://www.waikwantent.com/de/tension-fabric-backwall.html",
+      "issues": [],
+      "status": 200,
+      "finalUrl": "https://www.waikwantent.com/de/tension-fabric-backwall.html"
+    },
+    {
+      "url": "https://www.waikwantent.com/es/10x10-pop-up-canopy-tent.html",
+      "issues": [],
+      "status": 200,
+      "finalUrl": "https://www.waikwantent.com/es/10x10-pop-up-canopy-tent.html"
+    },
+    {
+      "url": "https://www.waikwantent.com/es/beach-flag-supplier.html",
+      "issues": [],
+      "status": 200,
+      "finalUrl": "https://www.waikwantent.com/es/beach-flag-supplier.html"
+    },
+    {
+      "url": "https://www.waikwantent.com/es/tension-fabric-backwall.html",
+      "issues": [],
+      "status": 200,
+      "finalUrl": "https://www.waikwantent.com/es/tension-fabric-backwall.html"
+    },
+    {
+      "url": "https://www.waikwantent.com/fr/10x10-pop-up-canopy-tent.html",
+      "issues": [],
+      "status": 200,
+      "finalUrl": "https://www.waikwantent.com/fr/10x10-pop-up-canopy-tent.html"
+    },
+    {
+      "url": "https://www.waikwantent.com/fr/beach-flag-supplier.html",
+      "issues": [],
+      "status": 200,
+      "finalUrl": "https://www.waikwantent.com/fr/beach-flag-supplier.html"
+    },
+    {
+      "url": "https://www.waikwantent.com/fr/tension-fabric-backwall.html",
+      "issues": [],
+      "status": 200,
+      "finalUrl": "https://www.waikwantent.com/fr/tension-fabric-backwall.html"
+    },
+    {
+      "url": "https://www.waikwantent.com/it/10x10-pop-up-canopy-tent.html",
+      "issues": [],
+      "status": 200,
+      "finalUrl": "https://www.waikwantent.com/it/10x10-pop-up-canopy-tent.html"
+    },
+    {
+      "url": "https://www.waikwantent.com/it/beach-flag-supplier.html",
+      "issues": [],
+      "status": 200,
+      "finalUrl": "https://www.waikwantent.com/it/beach-flag-supplier.html"
+    },
+    {
+      "url": "https://www.waikwantent.com/it/tension-fabric-backwall.html",
+      "issues": [],
+      "status": 200,
+      "finalUrl": "https://www.waikwantent.com/it/tension-fabric-backwall.html"
+    },
+    {
+      "url": "https://www.waikwantent.com/pt/10x10-pop-up-canopy-tent.html",
+      "issues": [],
+      "status": 200,
+      "finalUrl": "https://www.waikwantent.com/pt/10x10-pop-up-canopy-tent.html"
+    },
+    {
+      "url": "https://www.waikwantent.com/pt/beach-flag-supplier.html",
+      "issues": [],
+      "status": 200,
+      "finalUrl": "https://www.waikwantent.com/pt/beach-flag-supplier.html"
+    },
+    {
+      "url": "https://www.waikwantent.com/pt/tension-fabric-backwall.html",
+      "issues": [],
+      "status": 200,
+      "finalUrl": "https://www.waikwantent.com/pt/tension-fabric-backwall.html"
+    },
+    {
+      "url": "https://www.waikwantent.com/nl/10x10-pop-up-canopy-tent.html",
+      "issues": [],
+      "status": 200,
+      "finalUrl": "https://www.waikwantent.com/nl/10x10-pop-up-canopy-tent.html"
+    },
+    {
+      "url": "https://www.waikwantent.com/nl/beach-flag-supplier.html",
+      "issues": [],
+      "status": 200,
+      "finalUrl": "https://www.waikwantent.com/nl/beach-flag-supplier.html"
+    },
+    {
+      "url": "https://www.waikwantent.com/nl/tension-fabric-backwall.html",
+      "issues": [],
+      "status": 200,
+      "finalUrl": "https://www.waikwantent.com/nl/tension-fabric-backwall.html"
+    },
+    {
+      "url": "https://www.waikwantent.com/sv/10x10-pop-up-canopy-tent.html",
+      "issues": [],
+      "status": 200,
+      "finalUrl": "https://www.waikwantent.com/sv/10x10-pop-up-canopy-tent.html"
+    },
+    {
+      "url": "https://www.waikwantent.com/sv/beach-flag-supplier.html",
+      "issues": [],
+      "status": 200,
+      "finalUrl": "https://www.waikwantent.com/sv/beach-flag-supplier.html"
+    },
+    {
+      "url": "https://www.waikwantent.com/sv/tension-fabric-backwall.html",
+      "issues": [],
+      "status": 200,
+      "finalUrl": "https://www.waikwantent.com/sv/tension-fabric-backwall.html"
+    },
+    {
+      "url": "https://www.waikwantent.com/da/10x10-pop-up-canopy-tent.html",
+      "issues": [],
+      "status": 200,
+      "finalUrl": "https://www.waikwantent.com/da/10x10-pop-up-canopy-tent.html"
+    },
+    {
+      "url": "https://www.waikwantent.com/da/beach-flag-supplier.html",
+      "issues": [],
+      "status": 200,
+      "finalUrl": "https://www.waikwantent.com/da/beach-flag-supplier.html"
+    },
+    {
+      "url": "https://www.waikwantent.com/da/tension-fabric-backwall.html",
+      "issues": [],
+      "status": 200,
+      "finalUrl": "https://www.waikwantent.com/da/tension-fabric-backwall.html"
+    },
+    {
+      "url": "https://www.waikwantent.com/ru/10x10-pop-up-canopy-tent.html",
+      "issues": [],
+      "status": 200,
+      "finalUrl": "https://www.waikwantent.com/ru/10x10-pop-up-canopy-tent.html"
+    },
+    {
+      "url": "https://www.waikwantent.com/ru/beach-flag-supplier.html",
+      "issues": [],
+      "status": 200,
+      "finalUrl": "https://www.waikwantent.com/ru/beach-flag-supplier.html"
+    },
+    {
+      "url": "https://www.waikwantent.com/ru/tension-fabric-backwall.html",
+      "issues": [],
+      "status": 200,
+      "finalUrl": "https://www.waikwantent.com/ru/tension-fabric-backwall.html"
+    }
+  ]
+}

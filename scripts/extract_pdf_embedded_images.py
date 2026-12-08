@@ -7,7 +7,7 @@ Usage:
   python scripts/extract_pdf_embedded_images.py "<pdf-path>"
 
 If no PDF path is provided, the script defaults to
-  广西伟群帐篷制造有限公司2025改.pdf
+  GuangxiWaiKwanTentManufacturingCatalog2026 .pdf
 
 Notes:
   - Only extracts embedded images (no page rendering).
@@ -183,7 +183,7 @@ def extract_embedded_images(pdf_path, out_base='images/pdf-all'):
 
 
 def main():
-    default_pdf = '广西伟群帐篷制造有限公司2025改.pdf'
+    default_pdf = 'GuangxiWaiKwanTentManufacturingCatalog2026 .pdf'
     pdf_path = sys.argv[1] if len(sys.argv) > 1 else default_pdf
 
     if not os.path.isfile(pdf_path):

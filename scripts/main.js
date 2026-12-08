@@ -2396,7 +2396,7 @@ function ensurePdfCatalogModal() {
         '<span class="close">&times;</span>' +
         '<h3 id="pdfModalTitle" data-translate="pdf_download_title">下载产品资料</h3>' +
         '<p id="pdfModalDesc" data-translate="pdf_download_desc">点击下方按钮下载完整的产品目录和公司介绍。</p>' +
-        '<a id="pdfDownloadLink" href="/广西伟群帐篷制造有限公司2025改.pdf" target="_blank" rel="noopener" class="btn btn-secondary" data-translate="btn_download_pdf">下载PDF</a>' +
+        '<a id="pdfDownloadLink" href="/GuangxiWaiKwanTentManufacturingCatalog2026%20.pdf" target="_blank" rel="noopener" class="btn btn-secondary" data-translate="btn_download_pdf">下载PDF</a>' +
         '</div>';
     document.body.appendChild(modal);
     if (window.multiLang && typeof window.multiLang.translatePage === 'function') {

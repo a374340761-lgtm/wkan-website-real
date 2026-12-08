@@ -91,7 +91,7 @@
 ## 问题与处理状态
 
 1. **中文配件页脚本路径**：已改为 `/scripts/accessories-page.js`，避免错误解析到 `/zh/scripts/`。
-2. **中文详情页PDF链接**：已改为根路径 `/广西伟群帐篷制造有限公司2025改.pdf`。
+2. **中文详情页PDF链接**：已改为根路径 `/GuangxiWaiKwanTentManufacturingCatalog2026%20.pdf`。
 3. **语言路由镜像清单**：已补齐已有对应页面；`racegate-type.html`继续使用专门切换分支。已通过英中双向路由检查。
 4. **实际引用的大图**：已优化13张常用图片，这组页面资产从约89.9 MB降至约5.8 MB。`images/weiqun-logo.png`约90.7 MB但当前未发现页面引用，作为源资产保留。
 5. **首页公共脚本负担**：main/products/multilang三个源文件合计707,132字节，未压缩约691 KiB。可考虑按页面加载；这不是实际网络传输量或实测性能评分。

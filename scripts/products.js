@@ -617,7 +617,7 @@ class ProductManager {
                     ],
                     keywords: ['A-Frame Display System', 'A-Frame', 'A屏', 'AD-H18A', 'AD-H18B', 'AD-H18C', 'A字架', 'event signage', 'display', '双面展示'],
                     tags: 'A-Frame Display System, AD-H18A, AD-H18B, AD-H18C, event signage',
-                    pdf: '广西伟群帐篷制造有限公司2025改.pdf',
+                    pdf: 'GuangxiWaiKwanTentManufacturingCatalog2026 .pdf',
                     price: '询价'
                 },
                 {
@@ -661,7 +661,7 @@ class ProductManager {
                     ],
                     keywords: ['Backdrop System', 'Universal Stand', '万能架', 'AD-H1', 'adjustable backdrop', '背景系统', 'display'],
                     tags: 'Backdrop System, Universal Stand, AD-H1, adjustable backdrop',
-                    pdf: '广西伟群帐篷制造有限公司2025改.pdf',
+                    pdf: 'GuangxiWaiKwanTentManufacturingCatalog2026 .pdf',
                     price: '询价'
                 },
                 {
@@ -791,7 +791,7 @@ class ProductManager {
                     }],
                     keywords: ['快幕秀', '布拉网', 'pop up display', 'popup display', 'fabric display', 'backdrop', 'exhibition backdrop', 'WK-PO-01', 'trade show', 'portable display'],
                     tags: 'Fabric Pop Up Display, 快幕秀, 布拉网, WK-PO-01, backdrop, exhibition',
-                    pdf: '广西伟群帐篷制造有限公司2025改.pdf',
+                    pdf: 'GuangxiWaiKwanTentManufacturingCatalog2026 .pdf',
                     price: '询价'
                 },
                 {
@@ -870,7 +870,7 @@ class ProductManager {
                     ],
                     keywords: ['张拉布', '前台', 'tension fabric', 'fabric counter', 'reception counter', 'display counter', 'WK-PO-01-A', 'WK-PO-02-B', 'WK-PO-03-C', 'illuminated', 'booth furniture'],
                     tags: 'Tension Fabric Counter, 张拉布前台, Fabric Counter, counter, reception desk, exhibition counter',
-                    pdf: '广西伟群帐篷制造有限公司2025改.pdf',
+                    pdf: 'GuangxiWaiKwanTentManufacturingCatalog2026 .pdf',
                     referenceImage: encodeURI('images/products/displays/A Frame/a-frame-banner-display-trade-show-hero.png'),
                     referenceImageLabel: '产品画册参考 / Product Catalog Reference',
                     referenceSourceKey: 'view_type_brochure_source_19',
@@ -1526,7 +1526,7 @@ class ProductManager {
                 gallery: [
                     encodeURI('images/products/racegate/V Race Gate/v-race-gate-event-arch-hero.png')
                 ],
-                pdf: '广西伟群帐篷制造有限公司2025改.pdf',
+                pdf: 'GuangxiWaiKwanTentManufacturingCatalog2026 .pdf',
                 variantTable: {
                     headers: ['Model', 'Material', 'Size', 'Diameter', 'Thickness', 'Pack Size', 'Pack Quantity'],
                     rows: [
@@ -1560,7 +1560,7 @@ class ProductManager {
                 gallery: [
                     encodeURI('images/products/racegate/O Race Gate/o-shape-inflatable-arch-hero.png')
                 ],
-                pdf: '广西伟群帐篷制造有限公司2025改.pdf',
+                pdf: 'GuangxiWaiKwanTentManufacturingCatalog2026 .pdf',
                 variantTable: {
                     headers: ['Model', 'Material', 'Size', 'Diameter', 'Thickness', 'Pack Size', 'Pack Quantity'],
                     rows: [
@@ -2490,7 +2490,7 @@ class ProductManager {
                 gallery: [
                     encodeURI('images/products/racegate/Semi-circle Race Gate/semi-circle-race-gate-event-arch-hero.png')
                 ],
-                pdf: '广西伟群帐篷制造有限公司2025改.pdf',
+                pdf: 'GuangxiWaiKwanTentManufacturingCatalog2026 .pdf',
                 variantTable: {
                     headers: ['Model', 'Material', 'Size', 'Diameter', 'Thickness', 'Pack Size', 'Pack Quantity'],
                     rows: [
@@ -3403,8 +3403,8 @@ class ProductManager {
         // Default PDF mapping (catalogs)
         // If a product does not provide a dedicated PDF/page link, attach the most relevant catalog.
         const DEFAULT_PDF_BY_CATEGORY = {
-            tents: '广西伟群帐篷制造有限公司2025改.pdf',
-            default: '广西伟群帐篷制造有限公司2025改.pdf'
+            tents: 'GuangxiWaiKwanTentManufacturingCatalog2026 .pdf',
+            default: 'GuangxiWaiKwanTentManufacturingCatalog2026 .pdf'
         };
 
         this.products.forEach((p) => {
@@ -3840,7 +3840,7 @@ class ProductManager {
                 category: 'furniture',
                 nameEn: 'Tables / Chairs / Stools / Sanitation',
                 nameZh: '桌 / 椅 / 凳 / 厕所',
-                pdf: '广西伟群帐篷制造有限公司2025改.pdf'
+                pdf: 'GuangxiWaiKwanTentManufacturingCatalog2026 .pdf'
             });
         }
         if (dome.length) {
@@ -3851,7 +3851,7 @@ class ProductManager {
                 category: 'tents',
                 nameEn: 'DOME 3 Folding Series',
                 nameZh: 'DOME 3 折叠系列',
-                pdf: '广西伟群帐篷制造有限公司2025改.pdf'
+                pdf: 'GuangxiWaiKwanTentManufacturingCatalog2026 .pdf'
             });
         }
         return out;
@@ -4664,7 +4664,7 @@ getProductIcon(category) {
             id: isFurniture ? 'hub-furniture' : 'hub-dome',
             nameEn: product.nameEn,
             nameZh: product.nameZh,
-            pdf: product.pdf || '广西伟群帐篷制造有限公司2025改.pdf'
+            pdf: product.pdf || 'GuangxiWaiKwanTentManufacturingCatalog2026 .pdf'
         };
 
         row.innerHTML = `
@@ -4854,7 +4854,7 @@ getProductIcon(category) {
         const modal = document.getElementById('pdfModal');
         if (!modal) return;
 
-        const defaultPdf = '广西伟群帐篷制造有限公司2025改.pdf';
+        const defaultPdf = 'GuangxiWaiKwanTentManufacturingCatalog2026 .pdf';
         const productPdf = (product && product.pdf) ? String(product.pdf) : '';
         const href = productPdf || defaultPdf;
 

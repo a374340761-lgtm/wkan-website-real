@@ -400,6 +400,14 @@ function getHomeHeroSlides() {
     // Use real filenames from /images/hero (verified in repo)
     return [
         {
+            image: 'images/hero/waikwan-brand.png',
+            imageAlt: 'Wai Kwan Tent — tents, flags and portable displays',
+            keyPrefix: 'home_hero_0',
+            variant: 'event-poster',
+            secondaryHref: '/news/index.html',
+            secondaryLabelKey: 'home_hero_canton_news_cta'
+        },
+        {
             image: window.matchMedia('(max-width: 767px)').matches
                 ? 'images/hero/canton-fair-140-phase-3-2026-waikwan-768-hq.webp'
                 : 'images/hero/canton-fair-140-phase-3-2026-waikwan-1536-hq.webp',
@@ -495,7 +503,7 @@ function renderHomeHeroSlider() {
                 : '';
             const titleTag = 'h2';
             const trustRow =
-                i === 0
+                s.keyPrefix === 'home_hero_0' && !s.secondaryLabelKey
                     ? `
                     <div class="wk-hero-trust" role="list" data-translate-aria-label="home_hero_trust_aria">
                         <span class="wk-hero-trust__item" data-translate="home_hero_trust_1" role="listitem"></span>
@@ -519,8 +527,8 @@ function renderHomeHeroSlider() {
                     <${titleTag} class="wk-hero-title" data-translate="${titleKey}"></${titleTag}>
                     <p class="wk-hero-sub" data-translate="${subtitleKey}"></p>
                     <div class="wk-hero-actions">
-                        <a class="btn btn-primary" href="contact-us.html#getQuoteForm" data-translate="cta_primary"></a>
-                        <a class="btn btn-secondary" href="${secondaryHref}" data-translate="cta_secondary"></a>
+                        <a class="btn btn-primary" href="${wkLocalizedInternalLinkSafe('/contact-us.html#getQuoteForm')}" data-translate="cta_primary"></a>
+                        <a class="btn btn-secondary" href="${secondaryHref}" data-translate="${s.secondaryLabelKey || 'cta_secondary'}"></a>
                         ${tertiaryAction}
                     </div>
                     ${trustRow}

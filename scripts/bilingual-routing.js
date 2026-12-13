@@ -34,6 +34,19 @@
   }
 
   var MIRRORED_EN = {
+    '/advertising-light-box-manufacturer.html': true,
+    '/beach-flag-buying-guide.html': true,
+    '/canopy-tent-buying-guide.html': true,
+    '/company-profile.html': true,
+    '/custom-printed-tent.html': true,
+    '/event-tent-and-promotional-display.html': true,
+    '/flag-pole-and-base-manufacturer.html': true,
+    '/inflatable-tent-manufacturer.html': true,
+    '/news/the-139th-canton-fair-phase-3.html': true,
+    '/news/the-140th-canton-fair-phase-3.html': true,
+    '/pop-up-canopy-tent-supplier.html': true,
+    '/portable-display-buying-guide.html': true,
+
     '/careers.html': true,
     '/export-loading.html': true,
     '/products/curved-fabric-banner-stand.html': true,

@@ -174,7 +174,7 @@ function updateProduct(source, prefix, text) {
   const productQuote = /<a class="btn btn-primary" href="[^"]*\?product=[^"]*#getQuoteForm">[^<]*<\/a>/;
   const sourceNote = /(<section class="content-section source-note"><h2>[^<]*<\/h2>)\s*<p>[^<]*<\/p>/;
   const resourceLinks = /\s*<li>\s*<a\b[^>]*\bhref="[^"]*(?:WaiKwan-WK-IS004-specifications\.pdf|seg-light-box-installation-maintenance\.html)"[^>]*>[^<]*<\/a>\s*<\/li>/g;
-  const catalog = /(<ul>)((?:\s*)<li><a href="\/%E5%B9%BF[^"]*\.pdf">)/;
+  const catalog = /(<ul>)(\s*<li><a href="\/(?:GuangxiWaiKwanTentManufacturingCatalog2026%20|%E5%B9%BF[^"]*)\.pdf">)/;
   if (!productQuote.test(source) || !sourceNote.test(source) || !catalog.test(source.replace(resourceLinks, ''))) throw new Error(`Missing WK-IS004 product markup: ${prefix}`);
   return source
     .replace(productQuote, `<a class="btn btn-primary" href="${quoteHref(prefix, text.names[0], productPath)}">${escape(text.quote)}</a>`)

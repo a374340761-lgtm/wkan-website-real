@@ -1558,3 +1558,18 @@ body[data-ap-active-cat] #catSelect {
     box-shadow: 0 0 0 1px rgba(164, 22, 26, 0.1);
 }
 
+
+/* Keep the frame comparison readable beside the fixed navigation. */
+#canopy-selection {
+    scroll-margin-top: 120px;
+    margin-bottom: 1rem;
+}
+#canopy-selection + [role="region"] table {
+    min-width: 30rem;
+}
+#canopy-selection + [role="region"] tbody th {
+    width: 39%;
+}
+#canopy-selection + [role="region"] small {
+    font-weight: 400;
+}

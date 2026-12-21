@@ -315,7 +315,7 @@
           description: 'Factory-direct manufacturer of custom canopy tents, beach flags and portable display systems. OEM/ODM support, fast quotes, global export.',
           contactPoint: {
             '@type': 'ContactPoint',
-            telephone: '+86-138-2454-0280',
+            telephone: '+86 18378781011',
             email: 'yishu@waikwantent.com',
             contactType: 'sales',
             availableLanguage: ['English', 'Chinese'],

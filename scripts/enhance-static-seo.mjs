@@ -200,7 +200,7 @@ function localBusinessSchema(canonical) {
     description:
       'OEM/ODM manufacturer in China for custom canopy tents, pop-up canopy tents, beach flags, flag poles, portable display systems, light boxes and event display products.',
     email: 'yishu@waikwantent.com',
-    telephone: '+86 138 2454 0280',
+    telephone: '+86 18378781011',
     address: {
       '@type': 'PostalAddress',
       streetAddress: 'Niujiaochong',
@@ -217,7 +217,7 @@ function localBusinessSchema(canonical) {
     areaServed: ['North America', 'Europe', 'Southeast Asia', 'Worldwide'],
     contactPoint: {
       '@type': 'ContactPoint',
-      telephone: '+86 138 2454 0280',
+      telephone: '+86 18378781011',
       email: 'yishu@waikwantent.com',
       contactType: 'sales',
       availableLanguage: ['English', 'Chinese'],

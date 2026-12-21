@@ -5229,7 +5229,7 @@ getProductIcon(category) {
 --------------------------------
 Contact:
 WhatsApp: +86 138 2454 0280
-WeChat: massifmyth
+WeChat: massifmyth / +86 18378781011
 `;
 
         const msg = encodeURIComponent(text + footer);

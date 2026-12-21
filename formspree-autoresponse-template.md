@@ -39,7 +39,7 @@ Email: yishu@waikwantent.com
 
 WhatsApp: +86 138 2454 0280  
 
-WeChat: massifmyth
+WeChat: massifmyth / +86 18378781011
 ```
 
 ---

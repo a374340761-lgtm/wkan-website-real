@@ -115,7 +115,7 @@ app.post('/api/contact', limiter, contactValidation, async (req, res) => {
                         
                         <div style="background: #e3f2fd; padding: 15px; border-radius: 8px; margin: 20px 0;">
                             <h4 style="color: #1e3c72; margin-top: 0;">联系方式：</h4>
-                            <p><strong>电话:</strong> +86 138 2454 0280</p>
+                            <p><strong>电话:</strong> +86 18378781011</p>
                             <p><strong>邮箱:</strong> yishu@waikwantent.com</p>
                             <p><strong>地址:</strong> 中国广西壮族自治区玉林市陆川县牛角冲，邮政编码 537609</p>
                         </div>

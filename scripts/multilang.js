@@ -701,7 +701,7 @@ class MultiLanguageSystem {
                 landing_canopy_btn_browse: '浏览帐篷产品',
                 landing_canopy_contact_line_html:
                     '联系：<a href="mailto:yishu@waikwantent.com">yishu@waikwantent.com</a> · WhatsApp：'
-                    + '<a href="https://wa.me/8613824540280" target="_blank" rel="noopener">+86 138 2454 0280</a> · 微信：massifmyth',
+                    + '<a href="https://wa.me/8613824540280" target="_blank" rel="noopener">+86 138 2454 0280</a> · 微信：<span translate="no">massifmyth<br>+86 18378781011</span>',
                 landing_canopy_popular_h2: '热门定制选项',
                 landing_canopy_popular_sub: '请告知尺寸、框架等级、印刷需求与目标市场，我们将推荐合适方案。',
                 landing_canopy_popular_note_html:
@@ -958,7 +958,7 @@ class MultiLanguageSystem {
                 landing_portable_card_4_p:
                     '平板包装、质检照片、箱唛标注及全球发运方案协助。',
                 landing_portable_contact_line_html:
-                    '联系：<a href="mailto:yishu@waikwantent.com">yishu@waikwantent.com</a> · WhatsApp：<a href="https://wa.me/8613824540280" target="_blank" rel="noopener">+86 138 2454 0280</a> · 微信：massifmyth',
+                    '联系：<a href="mailto:yishu@waikwantent.com">yishu@waikwantent.com</a> · WhatsApp：<a href="https://wa.me/8613824540280" target="_blank" rel="noopener">+86 138 2454 0280</a> · 微信：<span translate="no">massifmyth<br>+86 18378781011</span>',
                 landing_portable_b2b_links_html:
                     '<span>B2B 专题页：</span><a href="/zh/seg-light-box-manufacturer.html">SEG 灯箱制造商</a> · <a href="/zh/tension-fabric-backwall.html">弹力布背景墙</a> · <a href="/zh/aluminum-folding-tent.html">铝合金折叠帐篷</a>。<span>延伸指南：</span><a href="/zh/seo/tension-fabric-display-wall-manufacturer-oem-trade-show.html">弹力布展墙（OEM）</a> · <a href="/zh/seo/portable-backdrop-display-system-supplier-wholesale.html">便携背景批发</a> · <a href="/zh/site-map.html#seo-guides">全部指南索引</a>。',
                 landing_portable_supply_h2: '我们提供什么',
@@ -996,7 +996,7 @@ class MultiLanguageSystem {
                 landing_beach_card_4_p: '出口包装、条码/标签协助，发往欧美澳及东南亚等市场。',
                 landing_beach_contact_line_html:
                     '联系：<a href="mailto:yishu@waikwantent.com">yishu@waikwantent.com</a> · WhatsApp：'
-                    + '<a href="https://wa.me/8613824540280" target="_blank" rel="noopener">+86 138 2454 0280</a> · 微信：massifmyth',
+                    + '<a href="https://wa.me/8613824540280" target="_blank" rel="noopener">+86 138 2454 0280</a> · 微信：<span translate="no">massifmyth<br>+86 18378781011</span>',
                 landing_beach_guides_row_html:
                     '长篇指南：'
                     + '<a href="/zh/seo/beach-flag-manufacturer-wholesale-feather-teardrop-flags.html">批发刀旗与水滴旗</a>'
@@ -2349,7 +2349,7 @@ class MultiLanguageSystem {
                 landing_canopy_btn_browse: 'Browse Tent Products',
                 landing_canopy_contact_line_html:
                     'Contact: <a href="mailto:yishu@waikwantent.com">yishu@waikwantent.com</a> · WhatsApp: '
-                    + '<a href="https://wa.me/8613824540280" target="_blank" rel="noopener">+86 138 2454 0280</a> · WeChat: massifmyth',
+                    + '<a href="https://wa.me/8613824540280" target="_blank" rel="noopener">+86 138 2454 0280</a> · WeChat: <span translate="no">massifmyth<br>+86 18378781011</span>',
                 landing_canopy_popular_h2: 'Popular Custom Options',
                 landing_canopy_popular_sub: 'Tell us your size, frame grade, printing needs and target market — we will recommend the best setup.',
                 landing_canopy_popular_note_html:
@@ -2606,7 +2606,7 @@ class MultiLanguageSystem {
                 landing_portable_card_4_p:
                     'Flat-pack packing, QC photos, carton marks, and worldwide shipping options.',
                 landing_portable_contact_line_html:
-                    'Contact: <a href="mailto:yishu@waikwantent.com">yishu@waikwantent.com</a> · WhatsApp: <a href="https://wa.me/8613824540280" target="_blank" rel="noopener">+86 138 2454 0280</a> · WeChat: massifmyth',
+                    'Contact: <a href="mailto:yishu@waikwantent.com">yishu@waikwantent.com</a> · WhatsApp: <a href="https://wa.me/8613824540280" target="_blank" rel="noopener">+86 138 2454 0280</a> · WeChat: <span translate="no">massifmyth<br>+86 18378781011</span>',
                 landing_portable_b2b_links_html:
                     '<span>B2B supplier pages:</span> <a href="/seg-light-box-manufacturer.html">SEG light box manufacturer</a> · <a href="/tension-fabric-backwall.html">tension fabric backwall</a> · <a href="/aluminum-folding-tent.html">aluminum folding tent</a>. '
                     + '<span>Deeper guides:</span> <a href="/seo/tension-fabric-display-wall-manufacturer-oem-trade-show.html">tension fabric walls (OEM)</a> · <a href="/seo/portable-backdrop-display-system-supplier-wholesale.html">portable backdrop wholesale</a> · <a href="/site-map.html#seo-guides">full index</a>.',
@@ -2644,7 +2644,7 @@ class MultiLanguageSystem {
                 landing_beach_card_4_h3: 'Export Support',
                 landing_beach_card_4_p: 'Export packing, barcode/label support, and shipping to US/EU/AU/SEA markets.',
                 landing_beach_contact_line_html:
-                    'Contact: <a href="mailto:yishu@waikwantent.com">yishu@waikwantent.com</a> · WhatsApp: <a href="https://wa.me/8613824540280" target="_blank" rel="noopener">+86 138 2454 0280</a> · WeChat: massifmyth',
+                    'Contact: <a href="mailto:yishu@waikwantent.com">yishu@waikwantent.com</a> · WhatsApp: <a href="https://wa.me/8613824540280" target="_blank" rel="noopener">+86 138 2454 0280</a> · WeChat: <span translate="no">massifmyth<br>+86 18378781011</span>',
                 landing_beach_guides_row_html:
                     'Long-form guides: '
                     + '<a href="/seo/beach-flag-manufacturer-wholesale-feather-teardrop-flags.html">wholesale feather & teardrop flags</a>'

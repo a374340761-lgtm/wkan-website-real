@@ -408,7 +408,7 @@
                           WhatsApp: +86 138 2454 0280
                       </a>
       <div class="contact-bottom__p">
-                          WeChat: massifmyth
+                          WeChat: <span translate="no">massifmyth<br>+86 18378781011</span>
                       </div>
       </div>
       <div class="contact-bottom__col">

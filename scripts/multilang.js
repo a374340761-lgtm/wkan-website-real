@@ -401,7 +401,7 @@ class MultiLanguageSystem {
                 landing_pop_canopy_hub_faq_5_a_html:
                     '<p>画面与颜色准备请读 <a href="/zh/faq-artwork-files.html">设计稿</a>与 <a href="/zh/faq-color-matching.html">配色</a>；排产与物流见 <a href="/zh/faq-lead-time.html">交期</a>、<a href="/zh/faq-shipping.html">物流</a>。</p>',
 
-                landing_pop_canopy_hub_cluster_h2: '与相邻主题页交叉阅读',
+                landing_pop_canopy_hub_cluster_h2: '比较商用折叠帐篷',
                 landing_pop_canopy_hub_cluster_html:
                     '<ul style="margin:0;padding-left:1.2rem;line-height:1.75;">'
                     + '<li><a href="/zh/canopy-tents.html">广告帐篷总览</a> — 系列与采购路径</li>'
@@ -426,7 +426,7 @@ class MultiLanguageSystem {
                 landing_pop_canopy_hub_mid_cta_html:
                     '<p class="wk-disclaimer" style="margin:0;text-align:center;">附框架系列目标、数量与印刷稿阶段，可加快打样与正式订单衔接。</p>',
 
-                landing_1010_hub_cluster_h2: '广告帐篷主题集群',
+                landing_1010_hub_cluster_h2: '比较帐篷尺寸与款式',
                 landing_1010_hub_cluster_html:
                     '<p>若您仍在比较方案，可从<a href="/zh/canopy-tents.html">广告帐篷总览</a>或<a href="/zh/pop-up-canopy-tents.html">快开广告篷</a>进入；框架细节见<a href="/zh/aluminum-folding-tent.html">铝架折叠篷</a>，OEM 见<a href="/zh/custom-canopy-tent-manufacturer.html">定制制造商</a>。</p>',
 
@@ -887,7 +887,7 @@ class MultiLanguageSystem {
                 landing_1010_faq_4_q: '与铝合金折叠帐篷页面有何区别？',
                 landing_1010_faq_4_a_html:
                     '本页聚焦 10×10/3×3 尺寸意图与配件组合；<a href="/zh/aluminum-folding-tent.html">铝合金折叠帐篷</a>侧重材料与结构选型。总览级 OEM 信息见<a href="/zh/custom-canopy-tent-manufacturer.html">定制广告帐篷制造商</a>。',
-                landing_1010_factory_h2: '同一工厂内的主题入口',
+                landing_1010_factory_h2: '怎么选购 3×3 米帐篷支架和印花方案',
                 landing_1010_factory_html:
                     '<p>10×10 是渠道常见主推规格，但采购团队通常仍需对照<strong>系列与印刷范围</strong>。并行阅读 <a href="/zh/canopy-tents.html">广告帐篷总览</a>、<a href="/zh/pop-up-canopy-tents.html">快开广告篷</a>与 <a href="/zh/event-canopy-tents.html">活动与展会篷</a>，可在 RFQ 中一次写清框架等级与配件。</p>',
                 landing_1010_faq_5_q: '30/40/50 方管系列与 10×10 如何对应？',
@@ -1334,7 +1334,7 @@ class MultiLanguageSystem {
                 pc_tent_cluster_h2: '相关帐篷与采购入口',
                 pc_tent_cluster_html: '系列对比见 <a href="tent-type.html">广告帐篷系列指南</a>（30/40/50）。详询 <a href="custom-canopy-tent-manufacturer.html">定制广告帐篷</a>、<a href="all-products.html?cat=tents">全部帐篷</a>，沙滩旗与旗杆 <a href="all-products.html?cat=flags&amp;tag=beach-flag-poles">沙滩旗旗杆</a>。',
                 home_core_tent_topic_html: '<a href="/zh/tent-type.html">折叠广告帐篷系列</a> · <a href="/zh/all-products.html?cat=tents">全部帐篷</a> · <a href="/zh/product-center.html?cat=tents">产品中心—帐篷</a>',
-                ap_tent_topic_h2: '帐篷主题入口',
+                ap_tent_topic_h2: '广告帐篷选购指南',
                 ap_tent_topic_html: '工厂定制：<a href="/zh/custom-canopy-tent-manufacturer.html">定制广告帐篷</a> · 系列 <a href="/zh/tent-type.html">折叠广告帐篷类型</a> · 尺寸与 10×10 意图 <a href="/zh/10x10-pop-up-canopy-tent.html">10×10 快开</a> · <a href="/zh/product-center.html?cat=tents">产品中心—帐篷</a> · <a href="/zh/all-products.html?cat=tents">全部帐篷</a> · 沙滩旗 <a href="/zh/all-products.html?cat=flags&amp;tag=beach-flag-poles">旗杆</a>',
                 ap_open_category_hub: '打开该分类总览（产品中心）',
                 ap_open_type_hub: '打开系列专题页',
@@ -2027,11 +2027,11 @@ class MultiLanguageSystem {
                 landing_canopy_hub_mid_cta_html:
                     '<p class="wk-disclaimer" style="margin:0;text-align:center;">Share target series (30/40/50 or aluminum), quantities and print stage to receive a consolidated quote.</p>',
 
-                landing_pop_canopy_hub_h1: 'Pop up canopy tents',
+                landing_pop_canopy_hub_h1: 'Commercial Pop-Up Canopy Tents',
                 landing_pop_canopy_hub_lead_html:
-                    '<p><strong>Pop up canopy tents</strong> use a collapsible folding frame with a tensioned fabric roof (and optional sidewalls). They are widely used for trade shows, promotions and outdoor branding. For <strong>factory OEM/ODM positioning</strong>, also read <a href="/pop-up-canopy-tent-manufacturer.html">pop up canopy tent manufacturer</a>.</p>',
+                    '<p><strong>Pop up canopy tents</strong> use a collapsible folding frame with a tensioned fabric roof (and optional sidewalls). They are widely used for trade shows, promotions and outdoor branding. For private-label orders, review sample approval and packing with our <a href="/pop-up-canopy-tent-manufacturer.html">pop up canopy tent manufacturer</a>.</p>',
                 landing_pop_canopy_hub_body_html:
-                    '<p>For sizing, start with <a href="/10x10-pop-up-canopy-tent.html">10×10 pop up canopy tent</a> and <a href="/tent-type.html?type=folding40">metric folding frames</a>; for frame materials, see <a href="/aluminum-folding-tent.html">aluminum folding tent</a>. Topic hub: <a href="/canopy-tents.html">canopy tents overview</a>.</p>',
+                    '<p>For sizing, start with <a href="/10x10-pop-up-canopy-tent.html">10×10 pop up canopy tent</a> and <a href="/tent-type.html?type=folding40">metric folding frames</a>; for frame materials, see <a href="/aluminum-folding-tent.html">aluminum folding tent</a>. See all styles in the <a href="/canopy-tents.html">canopy tents overview</a>.</p>',
                 landing_pop_canopy_hub_faq_h2: 'FAQs',
                 landing_pop_canopy_hub_faq_1_q: 'How is this page different from the manufacturer page?',
                 landing_pop_canopy_hub_faq_1_a_html:
@@ -2049,7 +2049,7 @@ class MultiLanguageSystem {
                 landing_pop_canopy_hub_faq_5_a_html:
                     '<p>Use <a href="/faq-artwork-files.html">artwork files</a>, <a href="/faq-color-matching.html">color matching</a>, <a href="/faq-lead-time.html">lead time</a> and <a href="/faq-shipping.html">shipping</a> before locking production proofs.</p>',
 
-                landing_pop_canopy_hub_cluster_h2: 'Read next in the tent cluster',
+                landing_pop_canopy_hub_cluster_h2: 'Compare commercial canopy options',
                 landing_pop_canopy_hub_cluster_html:
                     '<ul style="margin:0;padding-left:1.2rem;line-height:1.75;">'
                     + '<li><a href="/canopy-tents.html">Canopy tents overview</a></li>'
@@ -2074,7 +2074,7 @@ class MultiLanguageSystem {
                 landing_pop_canopy_hub_mid_cta_html:
                     '<p class="wk-disclaimer" style="margin:0;text-align:center;">Add frame series targets, quantities and artwork stage so sampling and bulk orders stay aligned.</p>',
 
-                landing_1010_hub_cluster_h2: 'Canopy tent topic cluster',
+                landing_1010_hub_cluster_h2: 'Compare canopy sizes and styles',
                 landing_1010_hub_cluster_html:
                     '<p>Compare formats from the <a href="/canopy-tents.html">canopy tents overview</a> or <a href="/pop-up-canopy-tents.html">pop up canopy tents</a> hub; for frame detail see <a href="/aluminum-folding-tent.html">aluminum folding tent</a>, and for OEM programs see <a href="/custom-canopy-tent-manufacturer.html">custom canopy tent manufacturer</a>.</p>',
 
@@ -2504,7 +2504,7 @@ class MultiLanguageSystem {
                 landing_canopy_buyers_faq_10_a_html:
                     'Yes—sidewalls can be sized and printed to match your frame series and campaign. Separate replenishment is common; keep hook placements and zipper lines consistent by referencing the original BOM. Use <a href="/faq-artwork-files.html">artwork guidelines</a> for panel seams and safe zones.',
 
-                page_title_1010_canopy: '10x10 Pop Up Canopy Tent | Custom 3x3 OEM Factory | WaiKwan',
+                page_title_1010_canopy: '10x10 Pop Up Canopy Tent | Steel vs Aluminum Frames | WaiKwan',
                 landing_1010_h1: '10x10 Pop Up Canopy Tent for Custom 3x3 OEM Programs',
                 landing_1010_lead_html:
                     'Source <strong>10x10 pop up canopy tents</strong> for B2B OEM programs with 3x3 m frame options, roof and sidewall printing, weights, bags and export packing. Share quantity, artwork and destination to confirm MOQ, sample timing, production lead time and shipping options.',
@@ -2535,9 +2535,9 @@ class MultiLanguageSystem {
                 landing_1010_faq_4_q: 'How is this different from the aluminum folding tent page?',
                 landing_1010_faq_4_a_html:
                     'This page focuses on the <strong>10×10 pop up canopy tent</strong> size intent and kit composition. Material deep dives live on <a href="/aluminum-folding-tent.html">aluminum folding tent</a>, while umbrella OEM positioning sits on <a href="/custom-canopy-tent-manufacturer.html">custom canopy tent manufacturer</a>.',
-                landing_1010_factory_h2: 'Where 10×10 fits in the WaiKwan tent cluster',
+                landing_1010_factory_h2: 'Choosing a 10×10 frame and print package',
                 landing_1010_factory_html:
-                    '<p>10×10 is a channel-friendly SKU, but buyers still need the surrounding <strong>series and print scope</strong> defined. Read <a href="/canopy-tents.html">canopy tents overview</a>, <a href="/pop-up-canopy-tents.html">pop up canopy tents</a> and <a href="/event-canopy-tents.html">event canopy tents</a> so one RFQ covers frame grade and accessories.</p>',
+                    '<p>For a 10×10 booth, choose a frame based on how often you set up and who carries it. Specify whether you need printing on the roof, valances or sidewalls. Compare the <a href="/canopy-tents.html">canopy tents overview</a>, <a href="/pop-up-canopy-tents.html">pop up canopy tents</a> and <a href="/event-canopy-tents.html">event canopy tents</a> before requesting a quote.</p>',
                 landing_1010_faq_5_q: 'How do 30/40/50 series frames relate to a 10×10 footprint?',
                 landing_1010_faq_5_a_html:
                     'The footprint (e.g., 3×3 m / 10×10 ft) describes coverage; <strong>30/40/50</strong> square-tube families describe connector strength and tubing grade. Quote both so we match stock or custom programs correctly.',
@@ -2970,7 +2970,7 @@ class MultiLanguageSystem {
                 pc_meta_desc_inflatable: 'Browse WaiKwan inflatable tents, single-seat and two-seat chairs, event arches, and display columns with custom branding and project-based production.',
                 pc_tent_cluster_h2: 'Related tent procurement',
                 pc_tent_cluster_html: 'Compare the <a href="tent-type.html">Folding Canopy Tent Types</a> hub (30/40/50), then review <a href="custom-canopy-tent-manufacturer.html">Custom Canopy Tent Manufacturer</a>, <a href="all-products.html?cat=tents">Browse All Tents</a>, and beach flag poles at <a href="all-products.html?cat=flags&amp;tag=beach-flag-poles">all-products (beach flag poles)</a>.',
-                ap_tent_topic_h2: 'Tent topic cluster',
+                ap_tent_topic_h2: 'Canopy tent buying guides',
                 ap_tent_topic_html: 'Factory path: <a href="custom-canopy-tent-manufacturer.html">Custom Canopy Tent Manufacturer</a> · <a href="tent-type.html">Folding Canopy Tent Types</a> · <a href="10x10-pop-up-canopy-tent.html">10x10 Canopy Tent Options</a> · <a href="product-center.html?cat=tents">Product Center – Tents</a> · <a href="all-products.html?cat=tents">Browse All Tents</a> · <a href="all-products.html?cat=flags&amp;tag=beach-flag-poles">Beach flag poles (catalog)</a>',
                 home_core_tent_topic_html: '<a href="tent-type.html">Folding Canopy Tent Types</a> · <a href="all-products.html?cat=tents">Browse All Tents</a> · <a href="product-center.html?cat=tents">Product Center – Tents</a>',
                 ap_open_category_hub: 'Open category overview (Product Center)',

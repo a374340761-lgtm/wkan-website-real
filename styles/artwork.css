@@ -1,0 +1,16 @@
+.art-library{max-width:1200px;margin:auto;padding:clamp(120px,12vw,160px) 24px 56px;color:#192d43}
+.art-library h1{font-size:clamp(30px,4vw,48px);line-height:1.15;margin:0 0 32px;letter-spacing:-.03em}
+.art-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:22px}
+.art-grid article{display:flex;flex-direction:column;align-items:start;border:1px solid #dbe2e8;border-radius:14px;padding:20px;background:white}
+.art-grid article>a:first-child{width:100%;display:block;background:#f5f7fa;border-radius:8px;cursor:zoom-in}
+.art-grid img{display:block;width:100%;height:178px;object-fit:contain;padding:14px;mix-blend-mode:multiply}
+.art-grid article:nth-child(n+5) img{filter:contrast(5)}
+.art-library h2{font-size:20px;line-height:1.35;margin:18px 0 6px;color:inherit}
+.art-library p{font-size:15px;line-height:1.65;margin:0 0 18px;color:#4c6074}
+.art-library a{color:#a4161a;font-weight:600}
+.art-library .art-btn{display:block;margin-top:auto;padding:11px 16px;border-radius:6px;background:#ac161d;color:white;font-size:14px;text-decoration:none}
+.art-library .art-btn:hover{background:#831117}
+.art-guide{margin-top:32px;background:#f4f6f9;padding:26px;border-radius:12px}
+.art-guide h2{margin-top:0}
+.art-guide a{display:inline-block}
+@media(max-width:560px){.art-library{padding:105px 16px 36px}.art-grid img{height:152px}}

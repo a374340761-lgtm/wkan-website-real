@@ -2941,7 +2941,33 @@ function enhanceCareersNavigation() {
     const anchor = follow && follow.closest('a');
     const service = menu.querySelector('[data-translate="nav_section_customer_service"]');
     const dropdown = anchor ? anchor.parentElement : service && service.closest('li').querySelector('.dropdown-menu');
-    if (!dropdown || dropdown.querySelector('[data-nav-careers]')) return;
+    if (!dropdown) return;
+    const artworkLabels = {
+        "en": "Artwork & Downloads",
+        "zh": "印刷模板下载中心",
+        "de": "Druckvorlagen & Downloads",
+        "es": "Plantillas de impresión",
+        "fr": "Gabarits à télécharger",
+        "it": "Modelli di stampa",
+        "pt": "Modelos para impressão",
+        "nl": "Druksjablonen",
+        "sv": "Tryckmallar",
+        "da": "Trykskabeloner",
+        "ru": "Шаблоны для печати"
+};
+    const locale = location.pathname.split('/')[1];
+    const local = Object.hasOwn(artworkLabels, locale) && locale !== 'en';
+    const artworkUrl = (local ? '/' + locale : '') + '/artwork-downloads.html';
+    if (!dropdown.querySelector('[data-nav-artwork]')) {
+        const art = document.createElement('a');
+        art.dataset.navArtwork = '1';
+        art.href = artworkUrl;
+        art.textContent = artworkLabels[local ? locale : 'en'];
+        const faq = dropdown.querySelector('a[href$="faq.html"]');
+        if (faq) faq.after(art);
+        else dropdown.prepend(art);
+    }
+    if (dropdown.querySelector('[data-nav-careers]')) return;
     const link = document.createElement('a');
     link.dataset.navCareers = '1';
     link.href = location.pathname.startsWith('/zh/') ? '/zh/careers.html' : '/careers.html';

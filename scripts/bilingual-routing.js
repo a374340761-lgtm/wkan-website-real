@@ -72,6 +72,7 @@
     '/collections/flags-poles.html': true,
     '/collections/light-boxes.html': true,
     '/faq.html': true,
+    '/artwork-downloads.html': true,
     '/faq-artwork-files.html': true,
     '/faq-color-matching.html': true,
     '/faq-lead-time.html': true,
